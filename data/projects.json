@@ -121,7 +121,7 @@
       "CSV validation"
     ],
     "repo": "https://github.com/Basliel-Amsalu/ml-evaluation-workbench",
-    "demo": null,
+    "demo": "https://basliel-amsalu.github.io/ml-evaluation-workbench/",
     "scope": "Built the evaluation engine and interactive dashboard, including validated CSV import, tie-aware AUC calculation, and automated numerical checks.",
     "details": [
       "Computes precision, recall, F1, accuracy, ROC AUC, Brier loss, and log loss for one or two models on the same observations.",

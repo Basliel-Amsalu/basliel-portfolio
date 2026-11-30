@@ -57,7 +57,7 @@ $('#project-search').addEventListener('input',renderProjects);
 $('#year').textContent=new Date().getFullYear();
 async function load(){
   try{
-    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=2'),fetch('data/projects.json?v=2')]);
+    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=2'),fetch('data/projects.json?v=3')]);
     if(!profileResponse.ok||!projectResponse.ok)throw Error('Content unavailable');
     const profile=await profileResponse.json();projects=await projectResponse.json();
     const skills=$('#skills');skills.replaceChildren();Object.entries(profile.skills).forEach(([name,items])=>{const row=element('section','skill-group');row.append(element('h3','',name),element('p','',items.join(' · ')));skills.append(row);});
