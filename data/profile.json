@@ -86,6 +86,13 @@
   },
   "resumeProjects": [
     {
+      "id": "issue-atlas",
+      "name": "Issue Atlas",
+      "stack": "JavaScript / REST API / SQLite / Cloudflare D1",
+      "description": "Built and deployed an issue tracker with scoped workspaces, server-side persistence, version-safe edits, recoverable archiving, and API integration tests.",
+      "url": "https://github.com/Basliel-Amsalu/issue-atlas"
+    },
+    {
       "id": "model-lens",
       "name": "Model Lens",
       "stack": "JavaScript / ML evaluation / ROC-AUC",
