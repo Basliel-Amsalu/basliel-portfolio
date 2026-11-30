@@ -14,8 +14,9 @@ Open http://localhost:4173. Keep the server rooted in this directory.
 
 - `data/profile.json` holds the career record transcribed from the supplied resume.
 - `data/projects.json` holds projects, evidence links, contribution scope, and honest deployment status.
+- The public shortlist includes only entries with `featured: true`, ordered by `order` and capped at four. The full catalog can grow without crowding the portfolio. Select for technical depth, verified behavior, clear contribution scope, and complementary full-stack/AI evidence. Replace weaker or redundant entries as stronger work is completed.
 - `app.js` renders role views, project search and category filters, and project detail dialogs.
-- `scripts/build_resumes.py` generates three one-page PDFs from the same career record. Install the free `reportlab` package to regenerate them.
+- `scripts/build_resumes.py` generates three designed one-page PDFs with role-specific project selections from the same career record. Install the free `reportlab` package to regenerate them. Segoe UI is used when available, with a built-in font fallback.
 
 Existing project descriptions are grounded in the supplied resume and public repository documentation. A repository link does not assert a verified deployment. UI artwork is illustrative, rather than a screenshot or usage claim. New portfolio entries require working code, validation evidence, and a confirmed deployment URL when a demo is advertised.
 

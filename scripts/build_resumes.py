@@ -1,7 +1,7 @@
-"""Generate three factual, single-column resumes from data/profile.json.
+"""Designed, role-specific resumes from a shared factual career record.
 
-Requires reportlab. Optional --dependency-path can point at a local installation.
-No claims or metrics are generated beyond the curated career record.
+Requires reportlab. Pass --dependency-path for a checkout-local installation.
+The sidebar and main column have explicit overflow checks.
 """
 import argparse
 import json
@@ -14,81 +14,174 @@ parser.add_argument('--dependency-path')
 args = parser.parse_args()
 if args.dependency_path:
     sys.path.insert(0, str(Path(args.dependency_path).resolve()))
-
+from reportlab.pdfgen import canvas
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
-from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.pagesizes import A4
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import Paragraph
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / 'data/profile.json').read_text(encoding='utf-8'))
 OUT = ROOT / 'resumes'
 OUT.mkdir(exist_ok=True)
-ink = colors.HexColor('#17212b')
-muted = colors.HexColor('#485565')
-accent = colors.HexColor('#23725b')
-styles = {
-    'name': ParagraphStyle('name', fontName='Helvetica-Bold', fontSize=25, leading=28, textColor=ink, spaceAfter=5),
-    'title': ParagraphStyle('title', fontName='Helvetica', fontSize=12, leading=16, textColor=accent, spaceAfter=7),
-    'contact': ParagraphStyle('contact', fontName='Helvetica', fontSize=8.4, leading=12, textColor=muted, spaceAfter=3),
-    'section': ParagraphStyle('section', fontName='Helvetica-Bold', fontSize=9, leading=12, textColor=accent, spaceBefore=13, spaceAfter=7, borderColor=colors.HexColor('#cbd6d3'), borderWidth=0, borderPadding=0),
-    'body': ParagraphStyle('body', fontName='Helvetica', fontSize=9.3, leading=13.2, textColor=ink, spaceAfter=4),
-    'job': ParagraphStyle('job', fontName='Helvetica-Bold', fontSize=10, leading=14, textColor=ink, spaceBefore=5, spaceAfter=1),
-    'meta': ParagraphStyle('meta', fontName='Helvetica', fontSize=8.3, leading=12, textColor=muted, spaceAfter=4),
-    'bullet': ParagraphStyle('bullet', fontName='Helvetica', fontSize=9.1, leading=13, textColor=ink, leftIndent=9, firstLineIndent=-9, spaceAfter=3),
-}
-def p(text, style='body'):
-    return Paragraph(text, styles[style])
+regular, bold = 'Helvetica', 'Helvetica-Bold'
+fonts = Path('C:/Windows/Fonts')
+if (fonts / 'segoeui.ttf').exists() and (fonts / 'segoeuib.ttf').exists():
+    pdfmetrics.registerFont(TTFont('Segoe', str(fonts / 'segoeui.ttf')))
+    pdfmetrics.registerFont(TTFont('SegoeBold', str(fonts / 'segoeuib.ttf')))
+    pdfmetrics.registerFontFamily('Segoe', normal='Segoe', bold='SegoeBold', italic='Segoe', boldItalic='SegoeBold')
+    regular, bold = 'Segoe', 'SegoeBold'
+INK = colors.HexColor('#17242f')
+MUTED = colors.HexColor('#536271')
+NAVY = colors.HexColor('#15232e')
+MINT = colors.HexColor('#c0ec9b')
+GREEN = colors.HexColor('#337653')
+PALE = colors.HexColor('#b8c7d2')
+WHITE = colors.white
+W, H = A4
+SIDE = 181
+X = 211
+WIDTH = W - X - 32
+
+
 def safe(value):
     return escape(value)
-def link(label, url):
-    return f'<link href="{safe(url)}" color="#23725b">{safe(label)}</link>'
+
+
+def para(c, text, x, top, width, size=9.5, leading=13.4, color=INK, strong=False):
+    style = ParagraphStyle('p', fontName=bold if strong else regular, fontSize=size, leading=leading, textColor=color)
+    item = Paragraph(text, style)
+    _, height = item.wrap(width, 900)
+    item.drawOn(c, x, top - height)
+    return top - height
+
+
+def section(c, label, top):
+    c.setFillColor(GREEN)
+    c.setFont(bold, 8.4)
+    c.drawString(X, top, label)
+    c.setStrokeColor(colors.HexColor('#cfdbd6'))
+    c.setLineWidth(.5)
+    c.line(X, top - 7, X + WIDTH, top - 7)
+    return top - 20
+
+
+def side_heading(c, label, top):
+    c.setFillColor(MINT)
+    c.setFont(bold, 8)
+    c.drawString(26, top, label)
+    return top - 15
+
+
+def sidebar(c, variant):
+    c.setFillColor(NAVY)
+    c.rect(0, 0, SIDE, H, stroke=0, fill=1)
+    c.setFillColor(MINT)
+    c.rect(0, H - 8, SIDE, 8, stroke=0, fill=1)
+    c.setStrokeColor(colors.HexColor('#6a8b77'))
+    c.setLineWidth(.7)
+    c.roundRect(26, H - 101, 65, 59, 9, stroke=1, fill=0)
+    c.setFont(bold, 26)
+    c.setFillColor(MINT)
+    c.drawString(37, H - 81, 'BA')
+    y = para(c, 'SOFTWARE<br/>ENGINEERING', 26, H - 120, 130, 8.4, 13, PALE)
+    y -= 31
+    y = side_heading(c, 'CONTACT', y)
+    contacts = [
+        (data['location'], None),
+        (data['email'], 'mailto:' + data['email']),
+        (data['phone'], 'tel:+251953920776'),
+        ('GitHub / Basliel-Amsalu', data['github']),
+        ('LinkedIn / Basliel Amsalu', data['linkedin']),
+        ('Explore my portfolio', 'https://basliel-amsalu.github.io/basliel-portfolio/'),
+    ]
+    for label, url in contacts:
+        text = safe(label)
+        if url:
+            text = f'<link href="{safe(url)}" color="#e4edf3">{text}</link>'
+        y = para(c, text, 26, y, 130, 8.5, 12.5, WHITE) - 9
+    y -= 13
+    y = side_heading(c, 'CORE TOOLKIT', y)
+    for label, skills in variant['toolkit']:
+        y = para(c, safe(label.upper()), 26, y, 129, 7.5, 11, MINT, True) - 5
+        y = para(c, safe(skills), 26, y, 129, 8.6, 12.5, PALE) - 15
+    y -= 6
+    y = side_heading(c, 'EDUCATION', y)
+    y = para(c, 'B.Sc. Software Engineering', 26, y, 129, 9.3, 13, WHITE, True) - 5
+    y = para(c, 'Addis Ababa Institute of Technology<br/>Addis Ababa University', 26, y, 129, 8.5, 12.5, PALE) - 7
+    y = para(c, '2021 - 2025<br/>GPA 3.6', 26, y, 129, 8.5, 12.5, PALE) - 23
+    y = side_heading(c, 'CERTIFICATION', y)
+    y = para(c, f'<link href="{data["certificate"]["url"]}" color="#e4edf3">Developing Front-End Apps with React</link>', 26, y, 129, 8.4, 12, WHITE) - 4
+    y = para(c, 'Coursera', 26, y, 129, 8.2, 11, PALE)
+    assert y > 24, f'Sidebar overflow: {variant["title"]}, bottom {y}'
+
 
 variants = {
     'Combined': {
         'title': 'AI Engineer & Full-Stack Developer',
-        'summary': 'Software engineering graduate with experience in AI pattern-mining work and full-stack web development. Worked on an AGI system component at iCog Labs and built ERP software with Laravel, React, and Inertia at Recite Labs.',
-        'skills': ['AI & data', 'Backend', 'Frontend', 'Data & tools'],
-        'order': [0, 1, 2],
+        'specialty': 'INTELLIGENCE / APPLICATIONS',
+        'summary': 'AI engineer and full-stack developer working across symbolic intelligence and web applications. Contributed to AGI pattern mining at iCog Labs and built Laravel/React ERP software at Recite Labs.',
+        'projects': ['model-lens', 'qurve'],
+        'toolkit': [('Applications', 'React, TypeScript, Laravel, Inertia, Express.js'), ('AI & data', 'Machine learning, RAG, pattern mining, data science'), ('Data & workflow', 'MySQL, MongoDB, Neo4j, Git')],
     },
     'Full-Stack': {
         'title': 'Full-Stack Developer',
-        'summary': 'Full-stack developer with experience building Laravel and React applications, including ERP software with Inertia. Background in access controls, multitenancy, data flows, web development, and collaborative technical problem solving, alongside AI engineering experience.',
-        'skills': ['Frontend', 'Backend', 'Data & tools', 'AI & data'],
-        'order': [1, 0, 2],
+        'specialty': 'INTERFACES / SYSTEMS',
+        'summary': 'Full-stack developer building connected web experiences with Laravel, React, and TypeScript. Experience in ERP workflows, multitenancy, access controls, and frontend/backend integration, with additional AI engineering experience.',
+        'projects': ['qurve', 'proshop'],
+        'toolkit': [('Frontend', 'React, TypeScript, Next.js, Remix, Tailwind CSS, Redux Toolkit'), ('Backend', 'Laravel, Inertia, Express.js, Nest.js, Django'), ('Data & workflow', 'MySQL, MongoDB, Neo4j, Git')],
     },
     'AI-Engineer': {
         'title': 'AI Engineer',
-        'summary': 'AI engineer with experience working on a pattern-mining algorithm as a component of an AGI system at iCog Labs. Software engineering background spanning machine learning, deep learning, RAG, data science, and full-stack application development.',
-        'skills': ['AI & data', 'Data & tools', 'Backend', 'Frontend'],
-        'order': [0, 1, 2],
+        'specialty': 'SYMBOLIC AI / APPLIED ML',
+        'summary': 'AI engineer working on pattern mining within an AGI system at iCog Labs. Builds practical tools for document retrieval and model evaluation, supported by a software engineering background in full-stack applications.',
+        'projects': ['model-lens', 'simple-rag'],
+        'toolkit': [('AI foundations', 'Machine learning, deep learning, pattern mining, data science'), ('Applied systems', 'RAG, document retrieval, embeddings, ChromaDB'), ('Engineering', 'Python, React, Laravel, MongoDB, Neo4j, Git')],
     },
 }
+projects = {p['id']: p for p in data['resumeProjects']}
 
 for key, variant in variants.items():
     path = OUT / f'Basliel-Amsalu-{key}.pdf'
-    doc = SimpleDocTemplate(str(path), pagesize=A4, rightMargin=43, leftMargin=43, topMargin=37, bottomMargin=34, title=f'{data["name"]} - {variant["title"]}', author=data['name'])
-    story = [p(safe(data['name']), 'name'), p(safe(variant['title']), 'title')]
-    story.append(p(f'{safe(data["location"])} | {link(data["email"], "mailto:"+data["email"])} | {safe(data["phone"])}', 'contact'))
-    story.append(p(f'{link("GitHub: Basliel-Amsalu",data["github"])} &nbsp; | &nbsp; {link("LinkedIn: Basliel Amsalu",data["linkedin"])} &nbsp; | &nbsp; {link("Portfolio", "https://basliel-amsalu.github.io/basliel-portfolio/")}', 'contact'))
-    story += [p('PROFILE', 'section'), p(safe(variant['summary']))]
-    story.append(p('TECHNICAL SKILLS', 'section'))
-    for category in variant['skills']:
-        items = data['skills'][category]
-        # Preserve supplied technologies while keeping the resume concise.
-        story.append(p(f'<b>{safe(category)}:</b> {safe(", ".join(items))}'))
-    story.append(p('PROFESSIONAL EXPERIENCE', 'section'))
-    for index in variant['order']:
-        job = data['experience'][index]
-        block = [p(f'{safe(job["company"])} | {safe(job["role"])}', 'job'), p(f'{safe(job["dates"])} | {safe(job["location"])}', 'meta')]
-        block.extend(p('- '+safe(item), 'bullet') for item in job['bullets'])
-        story.append(KeepTogether(block))
-    story.append(p('SELECTED PROJECTS', 'section'))
-    for project in data['resumeProjects']:
-        label = link(project['name'],project['url']) if project['url'] else safe(project['name'])
-        story.append(KeepTogether([p(f'<b>{label}</b> | {safe(project["dates"])}', 'job'), p(safe(project['stack']), 'meta'), p(safe(project['description']))]))
-    edu = data['education']
-    story += [p('EDUCATION & CERTIFICATION', 'section'), p(f'<b>{safe(edu["degree"])}</b> | {safe(edu["dates"])}'), p(f'{safe(edu["institution"])} | GPA: {safe(edu["gpa"])}', 'meta'), p(link(data['certificate']['name'],data['certificate']['url'])+' | Coursera', 'meta')]
-    doc.build(story)
-    print(path)
+    c = canvas.Canvas(str(path), pagesize=A4, pageCompression=1)
+    c.setTitle(f'{data["name"]} | {variant["title"]}')
+    c.setAuthor(data['name'])
+    c.setSubject('Professional experience and selected engineering projects')
+    sidebar(c, variant)
+    c.setFillColor(GREEN)
+    c.setFont(bold, 8)
+    c.drawString(X, H - 44, variant['specialty'])
+    c.setFillColor(INK)
+    c.setFont(bold, 32)
+    c.drawString(X - 1, H - 87, 'Basliel')
+    c.drawString(X - 1, H - 122, 'Amsalu')
+    y = para(c, safe(variant['title']), X, H - 137, WIDTH, 13, 18, GREEN)
+    y -= 13
+    y = para(c, safe(variant['summary']), X, y, WIDTH, 9.7, 14.2)
+    y -= 23
+    y = section(c, 'PROFESSIONAL EXPERIENCE', y)
+    for job in data['experience']:
+        y = para(c, safe(job['company']), X, y, WIDTH, 11, 15, INK, True) - 2
+        y = para(c, f'<b>{safe(job["role"])}</b> / {safe(job["dates"])}', X, y, WIDTH, 8.2, 12, GREEN) - 6
+        for bullet in job['bullets']:
+            c.setFillColor(GREEN)
+            c.circle(X + 2, y - 5, 1.3, fill=1, stroke=0)
+            y = para(c, safe(bullet), X + 11, y, WIDTH - 11, 9.1, 12.8) - 4
+        y -= 9
+    y -= 2
+    y = section(c, 'SELECTED PROJECTS', y)
+    for project_id in variant['projects']:
+        project = projects[project_id]
+        y = para(c, f'<link href="{safe(project["url"])}" color="#17242f"><b>{safe(project["name"])}</b></link>', X, y, WIDTH, 11, 15) - 2
+        y = para(c, safe(project['stack']), X, y, WIDTH, 8.2, 11.5, GREEN) - 5
+        y = para(c, safe(project['description']), X, y, WIDTH, 9.2, 13) - 13
+    assert y > 35, f'Main column overflow: {key}, bottom {y}'
+    c.setStrokeColor(colors.HexColor('#d3ddd9'))
+    c.line(X, 32, W - 32, 32)
+    c.setFillColor(MUTED)
+    c.setFont(regular, 7)
+    c.drawString(X, 20, 'BASLIEL AMSALU / ' + variant['title'].upper())
+    c.save()
+    print(f'{path.name} | main bottom={y:.1f}pt')

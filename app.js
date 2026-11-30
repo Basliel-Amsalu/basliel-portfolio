@@ -4,6 +4,7 @@ const views = {
   ai: {intro: 'I’m Basliel, an AI engineer exploring pattern mining, symbolic intelligence, and practical machine learning applications.', resume: 'AI-Engineer', filter: 'ai'}
 };
 const art = {
+  evaluation: '<div class="eval-study"><div class="eval-study-top"><span>MODEL LENS</span><span>THRESHOLD 0.50</span></div><div class="eval-study-content"><div class="eval-mini-matrix"><span>TN<strong>8</strong></span><span>FP<strong>2</strong></span><span>FN<strong>2</strong></span><span>TP<strong>8</strong></span></div><svg viewBox="0 0 170 120"><path d="M15 105H160M15 105V10" fill="none" stroke="#46594e"/><path d="M15 105 160 10" fill="none" stroke="#566257" stroke-dasharray="4 4"/><path d="M15 105V70H30V45H60V24H100V10H160" fill="none" stroke="#b6f76b" stroke-width="3"/><circle cx="60" cy="24" r="4" fill="#baa7f5"/></svg></div><div class="eval-study-bottom">Precision · Recall · Ranking</div></div>',
   menu: '<div class="menu-device"><div class="mini-wordmark">qurve<em>.</em></div><div class="menu-plate"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-pill">Explore the menu</div></div><div class="order-ticket"><div class="ticket-label">THE KITCHEN VIEW</div><div class="ticket-title">A connected table.</div><div class="ticket-item">Menu · Order · Prepare</div><div class="ticket-status">A real-time workflow</div></div>',
   rag: '<div class="rag-pipeline"><div class="rag-doc">DOCUMENT<div class="mini-line"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-line"></div></div><div class="connector"></div><div class="embedding">'+ '<i></i>'.repeat(20) +'</div><div class="connector"></div><div class="rag-answer"><strong>Context, then an answer.</strong><div class="mini-line"></div><div class="mini-line"></div><div class="mini-line short"></div><small>Retrieve · Ground · Generate</small></div></div>',
   shop: '<div class="shop-browser"><div class="browser-chrome"><i></i><i></i><i></i></div><div class="shop-nav"><span>PROSHOP</span><span>A considered collection.</span></div><div class="shop-products">'+ ['headphones','speaker','watch'].map(x=>`<div class="mini-product"><div class="product-object ${x}"></div><div class="mini-line"></div><div class="mini-line short"></div></div>`).join('')+'</div></div>',
@@ -22,30 +23,31 @@ function showProject(project){
   target.append(element('p','project-label',project.label));
   const title=element('h2','dialog-title',project.title);title.id='dialog-title';target.append(title,element('p','dialog-description',project.description));
   const tags=element('div','tags');project.stack.forEach(s=>tags.append(element('span','',s)));target.append(tags);
-  const list=element('ul','dialog-list');project.details.forEach(item=>list.append(element('li','',item)));target.append(list,element('p','scope',project.scope),element('p','dialog-evidence','Sources: '+project.evidence));
+  const list=element('ul','dialog-list');project.details.forEach(item=>list.append(element('li','',item)));target.append(list,element('p','scope',project.scope));
   const links=element('div','project-links');links.append(externalLink('Explore the repository',project.repo));if(project.demo)links.append(externalLink('Open live demo',project.demo));target.append(links);
   dialog.showModal();document.body.style.overflow='hidden';
 }
 function matchesCategory(p,filter){return filter==='all'||p.category===filter||p.category==='hybrid'&&['ai','fullstack'].includes(filter);}
 function renderProjects(){
   const query=$('#project-search').value.trim().toLocaleLowerCase();
-  const filtered=projects.filter(p=>matchesCategory(p,currentFilter)&&[p.title,p.description,...p.stack].join(' ').toLocaleLowerCase().includes(query));
+  const selected=projects.filter(p=>p.featured===true).sort((a,b)=>(a.order??99)-(b.order??99)).slice(0,4);
+  const filtered=selected.filter(p=>matchesCategory(p,currentFilter)&&[p.title,p.description,...p.stack].join(' ').toLocaleLowerCase().includes(query));
   const grid=$('#projects');grid.replaceChildren();
   filtered.forEach(p=>{
     const card=element('article','project-card');
     const visual=element('div','project-art art-'+p.art);visual.setAttribute('aria-hidden','true');visual.innerHTML=art[p.art]||art.graph;visual.append(element('span','art-caption','INTERFACE STUDY / ILLUSTRATION'));card.append(visual);
-    const meta=element('div','project-meta');meta.append(element('span','project-label',p.label),element('span','project-note',p.demo?'Live demo available':'Code & project notes'));card.append(meta,element('h3','',p.title),element('p','project-subtitle',p.subtitle));
+    const meta=element('div','project-meta');meta.append(element('span','project-label',p.label),element('span','project-note',p.demo?'Live demo':'Code & case study'));card.append(meta,element('h3','',p.title),element('p','project-subtitle',p.description));
     const tags=element('div','tags');p.stack.forEach(s=>tags.append(element('span','',s)));card.append(tags);
-    const links=element('div','project-links');const details=element('button','details-button','Project notes');details.type='button';details.setAttribute('aria-label',`Read project notes for ${p.title}`);details.addEventListener('click',()=>showProject(p));links.append(details,externalLink('Repository',p.repo));if(p.demo)links.append(externalLink('Live demo',p.demo));card.append(links);grid.append(card);
+    const links=element('div','project-links');const details=element('button','details-button','Inside the project');details.type='button';details.setAttribute('aria-label',`Read project notes for ${p.title}`);details.addEventListener('click',()=>showProject(p));links.append(details,externalLink('Source code',p.repo));if(p.demo)links.append(externalLink('Try the demo',p.demo));card.append(links);grid.append(card);
   });
-  $('#empty-state').hidden=filtered.length>0;$('#project-count').textContent=projects.length;
+  $('#empty-state').hidden=filtered.length>0;$('#project-count').textContent=selected.length;
   $('#results-status').textContent=`${filtered.length} project${filtered.length===1?'':'s'} shown`;
 }
 function setFilter(filter){currentFilter=filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));renderProjects();}
 function setProfile(profile,updateUrl=true){
   if(!views[profile])profile='combined';currentProfile=profile;const view=views[profile];
   $('#hero-intro').textContent=view.intro;document.querySelectorAll('[data-profile]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.profile===profile)));
-  ['#hero-resume','#experience-resume','#contact-resume'].forEach(id=>$(id).href=`resumes/Basliel-Amsalu-${view.resume}.pdf`);
+  ['#hero-resume','#experience-resume','#contact-resume'].forEach(id=>$(id).href=`resumes/Basliel-Amsalu-${view.resume}.pdf?v=2`);
   setFilter(view.filter);
   if(updateUrl){const url=new URL(location.href);if(profile==='combined')url.searchParams.delete('profile');else url.searchParams.set('profile',profile);history.replaceState(null,'',url);}
 }
@@ -55,7 +57,7 @@ $('#project-search').addEventListener('input',renderProjects);
 $('#year').textContent=new Date().getFullYear();
 async function load(){
   try{
-    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json'),fetch('data/projects.json')]);
+    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=2'),fetch('data/projects.json?v=2')]);
     if(!profileResponse.ok||!projectResponse.ok)throw Error('Content unavailable');
     const profile=await profileResponse.json();projects=await projectResponse.json();
     const skills=$('#skills');skills.replaceChildren();Object.entries(profile.skills).forEach(([name,items])=>{const row=element('section','skill-group');row.append(element('h3','',name),element('p','',items.join(' · ')));skills.append(row);});

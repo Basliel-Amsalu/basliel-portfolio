@@ -4,8 +4,8 @@
     "title": "Qurve",
     "category": "hybrid",
     "label": "Full-stack + AI",
-    "subtitle": "From a menu photo to a digital ordering experience.",
-    "description": "An AI-assisted restaurant menu platform combining menu digitization, QR-based ordering, and real-time kitchen workflows.",
+    "subtitle": "AI-assisted menu digitization, connected to live restaurant operations.",
+    "description": "A collaborative restaurant platform that turns menu photos into a digital catalog and connects QR ordering with real-time kitchen workflows.",
     "stack": [
       "Laravel",
       "React",
@@ -16,20 +16,23 @@
     "demo": null,
     "scope": "Contributed to a collaborative restaurant software project. The linked team repository documents the full platform and local setup.",
     "details": [
-      "The repository documents a Laravel backend and React frontend.",
-      "The documented flow converts menu photos into structured menu data and supports live order tracking.",
-      "Running the repository's AI and payment integrations may require third-party accounts. This portfolio does not operate those integrations or promise a free hosted demo."
+      "Connects a Laravel API with a React and TypeScript interface for customer ordering and restaurant operations.",
+      "Uses a vision-model integration to extract menu content from images into structured data.",
+      "The team repository documents authentication, live order updates, and local setup. External integrations require their own accounts."
     ],
     "evidence": "Public repository README and GitHub contribution activity.",
-    "art": "menu"
+    "art": "menu",
+    "selectionReason": "Combines AI with a substantial Laravel/React product workflow.",
+    "featured": true,
+    "order": 2
   },
   {
     "id": "simple-rag",
     "title": "Simple RAG",
     "category": "ai",
     "label": "AI engineering",
-    "subtitle": "A closer conversation with your documents.",
-    "description": "A notebook-based PDF retrieval and generation pipeline that makes the stages of document question answering explicit.",
+    "subtitle": "Tracing document questions from PDF text to grounded generation.",
+    "description": "A Python notebook exploring PDF extraction, sentence chunking, embeddings, vector retrieval, and context-guided answer generation.",
     "stack": [
       "Python",
       "Embeddings",
@@ -45,15 +48,18 @@
       "Uses retrieved context to prepare a prompt for answer generation. The notebook requires local dependencies and suitable compute."
     ],
     "evidence": "Public Simple-RAG README.",
-    "art": "rag"
+    "art": "rag",
+    "featured": false,
+    "selectionReason": "Kept in the complete catalog; the deployed evaluation workbench offers a stronger interactive demonstration.",
+    "order": 5
   },
   {
     "id": "proshop",
     "title": "ProShop",
     "category": "fullstack",
     "label": "Full-stack development",
-    "subtitle": "The moving parts behind a shopping experience.",
-    "description": "An e-commerce web application built with a React frontend, an Express backend, and MongoDB.",
+    "subtitle": "A React storefront backed by an Express API and MongoDB.",
+    "description": "An e-commerce web application bringing a React storefront, API-driven backend, and MongoDB data layer into one shopping experience.",
     "stack": [
       "React",
       "Express.js",
@@ -64,20 +70,23 @@
     "demo": null,
     "scope": "Personal e-commerce project featured in the supplied resume. The repository includes frontend and backend code alongside interface screenshots.",
     "details": [
-      "Separates the client interface from the backend application.",
-      "Uses Redux Toolkit / RTK in the frontend stack listed in the resume.",
-      "Repository available for code review. A current live deployment has not been verified."
+      "Built with React, Express.js, and MongoDB, with Redux Toolkit / RTK in the client stack.",
+      "Organizes frontend and backend code as separate application layers.",
+      "The repository includes interface screenshots and implementation code."
     ],
     "evidence": "Supplied resume and public ProShop repository.",
-    "art": "shop"
+    "art": "shop",
+    "selectionReason": "Clear full-stack implementation, retained until a more distinctive full-stack project replaces it.",
+    "featured": true,
+    "order": 4
   },
   {
     "id": "pattern-miner",
-    "title": "Pattern mining",
+    "title": "Hyperon Pattern Miner",
     "category": "ai",
     "label": "Collaborative AI work",
-    "subtitle": "Exploring structure in symbolic knowledge.",
-    "description": "Pattern-mining work at iCog Labs, with public contributions visible in the MM2/MORK Hyperon Miner project.",
+    "subtitle": "Finding recurring structure in symbolic knowledge.",
+    "description": "Collaborative AI engineering at iCog Labs on pattern mining for AGI, with public contributions to the MM2/MORK Hyperon Miner implementation.",
     "stack": [
       "Symbolic AI",
       "Pattern mining",
@@ -88,11 +97,41 @@
     "demo": null,
     "scope": "Team contribution at iCog Labs, focused on pattern mining. The linked public repository provides technical context for the MM2/MORK implementation.",
     "details": [
-      "The public repository describes a port of the Hyperon Miner pipeline to MM2 programs in a MORK atomspace.",
-      "The documented system covers frequent pattern generation and surprisingness stages.",
-      "Team repository linked for technical context; confidential employer material is not reproduced."
+      "Contributes to a team working on pattern mining as a component of an AGI system.",
+      "The public MM2/MORK implementation organizes frequent-pattern discovery and surprisingness evaluation within a shared atomspace.",
+      "The linked repository contains the technical documentation and test workflows for the collaborative implementation."
     ],
     "evidence": "Supplied resume, public project README, and GitHub contribution activity.",
-    "art": "graph"
+    "art": "graph",
+    "selectionReason": "Distinctive symbolic-AI experience beyond conventional application projects.",
+    "featured": true,
+    "order": 3
+  },
+  {
+    "id": "model-lens",
+    "title": "Model Lens",
+    "category": "ai",
+    "label": "Applied ML tooling",
+    "subtitle": "A practical lens on prediction quality and threshold tradeoffs.",
+    "description": "A browser-local evaluation workbench for binary classifiers: import prediction CSVs, tune decision thresholds, compare models, and inspect confusion matrices and ROC curves.",
+    "stack": [
+      "JavaScript",
+      "ML evaluation",
+      "ROC / AUC",
+      "CSV validation"
+    ],
+    "repo": "https://github.com/Basliel-Amsalu/ml-evaluation-workbench",
+    "demo": null,
+    "scope": "Built the evaluation engine and interactive dashboard, including validated CSV import, tie-aware AUC calculation, and automated numerical checks.",
+    "details": [
+      "Computes precision, recall, F1, accuracy, ROC AUC, Brier loss, and log loss for one or two models on the same observations.",
+      "Keeps imported predictions in browser memory, with threshold controls and an exportable JSON report.",
+      "Tests cover ranking ties, undefined metrics, endpoint probabilities, threshold boundaries, and malformed CSV input."
+    ],
+    "evidence": "Public project source and automated tests.",
+    "art": "evaluation",
+    "featured": true,
+    "selectionReason": "Verified interactive tool, meaningful evaluation logic, a free deployment, and automated correctness checks.",
+    "order": 1
   }
 ]
