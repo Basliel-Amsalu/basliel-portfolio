@@ -21,6 +21,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.utils import ImageReader
 
 ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / 'data/profile.json').read_text(encoding='utf-8'))
@@ -80,14 +81,20 @@ def sidebar(c, variant):
     c.rect(0, 0, SIDE, H, stroke=0, fill=1)
     c.setFillColor(MINT)
     c.rect(0, H - 8, SIDE, 8, stroke=0, fill=1)
-    c.setStrokeColor(colors.HexColor('#6a8b77'))
-    c.setLineWidth(.7)
-    c.roundRect(26, H - 101, 65, 59, 9, stroke=1, fill=0)
-    c.setFont(bold, 26)
-    c.setFillColor(MINT)
-    c.drawString(37, H - 81, 'BA')
-    y = para(c, 'SOFTWARE<br/>ENGINEERING', 26, H - 120, 130, 8.4, 13, PALE)
-    y -= 31
+    # Embed the supplied image unchanged; the PDF clipping path frames the portrait.
+    image = ImageReader(str(ROOT / 'assets/basliel.png'))
+    iw, ih = image.getSize()
+    px, py, pw, ph = 26, H - 175, 129, 133
+    scale = max(pw / iw, ph / ih) * 1.65
+    c.saveState()
+    clip = c.beginPath()
+    clip.roundRect(px, py, pw, ph, 9)
+    c.clipPath(clip, stroke=0, fill=0)
+    c.drawImage(image, px + pw / 2 - iw * scale * .5,
+                py + ph / 2 - ih * scale * .62,
+                width=iw * scale, height=ih * scale, mask='auto')
+    c.restoreState()
+    y = H - 201
     y = side_heading(c, 'CONTACT', y)
     contacts = [
         (data['location'], None),
