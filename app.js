@@ -49,7 +49,7 @@ function setFilter(filter){currentFilter=filter;document.querySelectorAll('[data
 function setProfile(profile,updateUrl=true){
   if(!views[profile])profile='combined';currentProfile=profile;const view=views[profile];
   $('#hero-intro').textContent=view.intro;document.querySelectorAll('[data-profile]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.profile===profile)));
-  ['#hero-resume','#experience-resume','#contact-resume'].forEach(id=>$(id).href=`resumes/Basliel-Amsalu-${view.resume}.pdf?v=2`);
+  ['#hero-resume','#experience-resume','#contact-resume'].forEach(id=>$(id).href=`resumes/Basliel-Amsalu-${view.resume}.pdf?v=4`);
   setFilter(view.filter);
   if(updateUrl){const url=new URL(location.href);if(profile==='combined')url.searchParams.delete('profile');else url.searchParams.set('profile',profile);history.replaceState(null,'',url);}
 }
@@ -59,7 +59,7 @@ $('#project-search').addEventListener('input',renderProjects);
 $('#year').textContent=new Date().getFullYear();
 async function load(){
   try{
-    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=2'),fetch('data/projects.json?v=3')]);
+    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=4'),fetch('data/projects.json?v=4')]);
     if(!profileResponse.ok||!projectResponse.ok)throw Error('Content unavailable');
     const profile=await profileResponse.json();projects=await projectResponse.json();
     if(catalogMode){renderProjects();return;}
