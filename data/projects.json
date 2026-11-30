@@ -51,7 +51,7 @@
     "art": "rag",
     "featured": false,
     "selectionReason": "Kept in the complete catalog; the deployed evaluation workbench offers a stronger interactive demonstration.",
-    "order": 5
+    "order": 6
   },
   {
     "id": "proshop",
@@ -133,5 +133,34 @@
     "featured": true,
     "selectionReason": "Verified interactive tool, meaningful evaluation logic, a free deployment, and automated correctness checks.",
     "order": 1
+  },
+  {
+    "id": "issue-atlas",
+    "title": "Issue Atlas",
+    "category": "fullstack",
+    "label": "Full-stack product engineering",
+    "subtitle": "A clearer path from an issue to done.",
+    "description": "A full-stack issue workspace with server-side SQLite storage, scoped demo workspaces, version-safe updates, and recoverable archiving.",
+    "stack": [
+      "JavaScript",
+      "REST API",
+      "SQLite",
+      "Cloudflare Workers"
+    ],
+    "repo": "https://github.com/Basliel-Amsalu/issue-atlas",
+    "demo": null,
+    "statusLabel": "Deployment pending",
+    "scope": "Built the API, SQLite schema, responsive board, and editing workflows. The Cloudflare deployment bundle is validated; the live deployment is awaiting the owner’s free hosting account connection.",
+    "details": [
+      "Create, edit, search, prioritize, archive, and restore issues through a real backend API.",
+      "Separate browser-specific workspaces with HttpOnly cookies, parameterized SQL, expiry, and optimistic version checks.",
+      "Ten API integration tests cover persistence, input boundaries, workspace isolation, response privacy, and stale edits.",
+      "The local version persists data in SQLite; the prepared deployment uses Cloudflare Workers and D1."
+    ],
+    "evidence": "Public source, SQLite-backed integration tests, browser workflow checks, and Wrangler deployment dry-run.",
+    "art": "issues",
+    "featured": false,
+    "selectionReason": "Catalog entry while hosting is pending; reassess for the shortlist after the Cloudflare deployment is verified.",
+    "order": 5
   }
 ]
