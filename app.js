@@ -14,6 +14,7 @@ const $ = s => document.querySelector(s);
 const element = (tag, className, text) => {const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;};
 const externalLink=(label,url)=>{const a=element('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
 let projects=[], currentFilter='all', currentProfile='combined';
+const catalogMode=document.body.dataset.page==='catalog';
 const dialog=$('#project-dialog');
 document.querySelector('.close-dialog').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
@@ -30,7 +31,8 @@ function showProject(project){
 function matchesCategory(p,filter){return filter==='all'||p.category===filter||p.category==='hybrid'&&['ai','fullstack'].includes(filter);}
 function renderProjects(){
   const query=$('#project-search').value.trim().toLocaleLowerCase();
-  const selected=projects.filter(p=>p.featured===true).sort((a,b)=>(a.order??99)-(b.order??99)).slice(0,4);
+  const ranked=projects.slice().sort((a,b)=>(a.order??99)-(b.order??99));
+  const selected=catalogMode?ranked:ranked.filter(p=>p.featured===true).slice(0,4);
   const filtered=selected.filter(p=>matchesCategory(p,currentFilter)&&[p.title,p.description,...p.stack].join(' ').toLocaleLowerCase().includes(query));
   const grid=$('#projects');grid.replaceChildren();
   filtered.forEach(p=>{
@@ -60,8 +62,9 @@ async function load(){
     const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=2'),fetch('data/projects.json?v=3')]);
     if(!profileResponse.ok||!projectResponse.ok)throw Error('Content unavailable');
     const profile=await profileResponse.json();projects=await projectResponse.json();
+    if(catalogMode){renderProjects();return;}
     const skills=$('#skills');skills.replaceChildren();Object.entries(profile.skills).forEach(([name,items])=>{const row=element('section','skill-group');row.append(element('h3','',name),element('p','',items.join(' · ')));skills.append(row);});
-    const experience=$('#experience-list');profile.experience.forEach(job=>{const row=element('article','experience-row');row.append(element('div','experience-date',job.dates));const position=element('div','');position.append(element('h3','experience-company',job.company),element('p','experience-role',job.role));row.append(position,element('p','experience-description',job.bullets[0]));experience.append(row);});
+    const experience=$('#experience-list');profile.experience.forEach(job=>{const row=element('article','experience-row');row.append(element('div','experience-date',job.dates));const position=element('div','');position.append(element('h3','experience-company',job.company),element('p','experience-role',job.role));row.append(position,element('p','experience-description',job.roleSummary||job.bullets[0]));experience.append(row);});
     setProfile(new URL(location.href).searchParams.get('profile')||'combined',false);
   }catch(error){const note=element('p','error-note','The project library could not load. Please refresh, or explore the repositories on GitHub.');$('#projects').replaceChildren(note);$('#results-status').textContent='Project library unavailable.';console.error(error);}
 }
