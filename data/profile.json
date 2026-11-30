@@ -13,8 +13,10 @@
       "dates": "Sep 2024 - Present",
       "location": "Addis Ababa, Ethiopia",
       "bullets": [
-        "Contributed to the development of a pattern-mining algorithm within an artificial general intelligence system."
-      ]
+        "Implement algorithmic components within an artificial general intelligence system.",
+        "Contribute pattern-mining logic for discovering recurring structure in symbolic knowledge."
+      ],
+      "roleSummary": "AI engineering focused on algorithm development and symbolic systems."
     },
     {
       "company": "Recite Labs",
@@ -22,9 +24,10 @@
       "dates": "Dec 2024 - Sep 2025",
       "location": "Remote",
       "bullets": [
-        "Built ERP application features with Laravel, React, and Inertia, connecting frontend workflows with backend business logic.",
-        "Used Laravel Data, Multitenancy, Permission, and Queue packages to structure data flows, manage access controls, and support maintainable application code."
-      ]
+        "Develop Laravel and React application features with Inertia, connecting user interfaces to backend business logic.",
+        "Structure application data, tenant boundaries, permissions, and queued work with Laravel and Spatie packages."
+      ],
+      "roleSummary": "Full-stack development across application workflows, data handling, and access control."
     },
     {
       "company": "1888 e.c",
@@ -32,9 +35,10 @@
       "dates": "Jan 2023 - Mar 2024",
       "location": "Addis Ababa, Ethiopia",
       "bullets": [
-        "Collaborated with senior developers to build a website from the ground up and deliver application features.",
-        "Worked across development teams to diagnose technical issues and improve site performance and usability."
-      ]
+        "Implement website features and contribute to application development alongside senior developers.",
+        "Diagnose technical issues and improve site performance and usability with cross-functional teams."
+      ],
+      "roleSummary": "Web development in collaboration with senior engineers and cross-functional teams."
     }
   ],
   "education": {
