@@ -12,4 +12,5 @@
 .segmented button,.filter-group button,.search input,.text-link,.project-links a,.project-links button,.experience-role,.contact-links,.header nav,.nav-contact{font-size:14px}
 .tags span,.project-label,.project-note,.eyebrow,.control-label,.hero-location,.experience-date,.education-note,.small-label,.scope,.dialog-evidence,.footer{font-size:12px}
 .skill-group p{font-size:16px!important}.skill-group h3,.panel-top{font-size:12px}.hero-location{line-height:1.8}.hero-intro{min-height:100px}.library-toolbar{flex-wrap:wrap}.search{max-width:280px}.portrait-window img{aspect-ratio:auto}
+.label-ai{top:20px}
 @media(max-width:760px){.hero-intro{min-height:0}.search{max-width:none}.contact-section .button{font-size:14px}.hero-actions .text-link,.section-head .text-link{font-size:14px}.header nav{font-size:14px}.filter-group button{padding:8px 10px}}
