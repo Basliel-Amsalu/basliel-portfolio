@@ -12,6 +12,8 @@ from xml.sax.saxutils import escape
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--dependency-path')
+parser.add_argument('--variant', action='append', choices=['Combined', 'Full-Stack', 'AI-Engineer'],
+                    help='Regenerate only the requested resume variant; repeat to select more than one.')
 args = parser.parse_args()
 if args.dependency_path:
     sys.path.insert(0, str(Path(args.dependency_path).resolve()))
@@ -161,6 +163,8 @@ variants = {
 projects = {p['id']: p for p in data['resumeProjects']}
 
 for key, variant in variants.items():
+    if args.variant and key not in args.variant:
+        continue
     path = OUT / f'Basliel-Amsalu-{key}.pdf'
     c = canvas.Canvas(str(path), pagesize=A4, pageCompression=1)
     c.setTitle(f'{data["name"]} | {variant["title"]}')
