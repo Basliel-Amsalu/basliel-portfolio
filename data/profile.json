@@ -1,0 +1,21 @@
+{
+  "name": "Basliel Amsalu",
+  "location": "Addis Ababa, Ethiopia",
+  "email": "baslielamsalu@gmail.com",
+  "phone": "+251 953 920 776",
+  "github": "https://github.com/Basliel-Amsalu",
+  "linkedin": "https://www.linkedin.com/in/basliel-amsalu-1a51a7298",
+  "source": "User-supplied resume: Basliel-Amsalu-Resume-20251202 (1).pdf. User requested using this record for now; Present dates are retained from that source.",
+  "experience": [
+    {"company": "iCog Labs", "role": "AI Engineer", "dates": "Sep 2024 - Present", "location": "Addis Ababa, Ethiopia", "bullets": ["Worked on a pattern-mining algorithm as a component of an artificial general intelligence system."]},
+    {"company": "Recite Labs", "role": "Full-Stack Developer", "dates": "Dec 2024 - Sep 2025", "location": "Remote", "bullets": ["Developed an ERP application using Laravel, React, and Inertia.", "Used Laravel Data, Multitenancy, Permission, and Queue packages to manage data flows, access controls, and maintainable application code."]},
+    {"company": "1888 e.c", "role": "Junior Full-Stack Developer", "dates": "Jan 2023 - Mar 2024", "location": "Addis Ababa, Ethiopia", "bullets": ["Collaborated with senior developers to build a website from the ground up and implement application features.", "Worked with cross-functional teams to troubleshoot technical issues and improve website performance and user experience."]}
+  ],
+  "education": {"degree": "B.Sc. in Software Engineering", "institution": "Addis Ababa Institute of Technology, Addis Ababa University", "dates": "Jul 2021 - Jul 2025", "gpa": "3.6"},
+  "certificate": {"name": "Developing Front-End Apps with React", "issuer": "Coursera", "url": "https://coursera.org/share/32678431041cba330717488dd4ac2817"},
+  "skills": {"Frontend": ["React", "TypeScript", "React Native", "Redux Toolkit / RTK", "Zustand", "Next.js", "Remix", "Tailwind CSS"], "Backend": ["Laravel", "Inertia", "Express.js", "Nest.js", "Django"], "AI & data": ["Machine learning", "Deep learning", "RAG", "Data science", "Pattern mining"], "Data & tools": ["MySQL", "MongoDB", "Neo4j", "Git"]},
+  "resumeProjects": [
+    {"name": "ProShop", "stack": "React, Express.js, MongoDB, Redux Toolkit / RTK", "dates": "Jan - Feb 2024", "description": "Built an e-commerce web application for browsing and shopping across a range of products.", "url": "https://github.com/Basliel-Amsalu/Proshop-ecommerce"},
+    {"name": "Ethio-Spare", "stack": "React, Remix, TypeScript, Tailwind CSS, shadcn/ui, Node.js", "dates": "Feb 2023", "description": "Developed an e-commerce platform focused on automotive spare parts.", "url": null}
+  ]
+}
