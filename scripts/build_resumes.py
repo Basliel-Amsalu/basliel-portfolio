@@ -7,6 +7,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
+from io import BytesIO
 from xml.sax.saxutils import escape
 
 parser = argparse.ArgumentParser()
@@ -22,6 +23,7 @@ from reportlab.platypus import Paragraph
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.utils import ImageReader
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / 'data/profile.json').read_text(encoding='utf-8'))
@@ -45,6 +47,14 @@ W, H = A4
 SIDE = 181
 X = 211
 WIDTH = W - X - 32
+
+# Optimize only the embedded PDF representation; retain the supplied PNG asset.
+portrait = Image.open(ROOT / 'assets/basliel.png').convert('RGB')
+portrait.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+portrait_bytes = BytesIO()
+portrait.save(portrait_bytes, format='JPEG', quality=90, optimize=True)
+portrait_bytes.seek(0)
+portrait_reader = ImageReader(portrait_bytes)
 
 
 def safe(value):
@@ -81,8 +91,8 @@ def sidebar(c, variant):
     c.rect(0, 0, SIDE, H, stroke=0, fill=1)
     c.setFillColor(MINT)
     c.rect(0, H - 8, SIDE, 8, stroke=0, fill=1)
-    # Embed the supplied image unchanged; the PDF clipping path frames the portrait.
-    image = ImageReader(str(ROOT / 'assets/basliel.png'))
+    # The PDF clipping path frames the portrait without altering the source asset.
+    image = portrait_reader
     iw, ih = image.getSize()
     px, py, pw, ph = 26, H - 175, 129, 133
     scale = max(pw / iw, ph / ih) * 1.65
