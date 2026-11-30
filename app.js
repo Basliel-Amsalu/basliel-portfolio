@@ -50,7 +50,7 @@ function setFilter(filter){currentFilter=filter;document.querySelectorAll('[data
 function setProfile(profile,updateUrl=true){
   if(!views[profile])profile='combined';currentProfile=profile;const view=views[profile];
   $('#hero-intro').textContent=view.intro;document.querySelectorAll('[data-profile]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.profile===profile)));
-  ['#hero-resume','#experience-resume','#contact-resume'].forEach(id=>$(id).href=`resumes/Basliel-Amsalu-${view.resume}.pdf?v=4`);
+  ['#hero-resume','#experience-resume','#contact-resume'].forEach(id=>$(id).href=`resumes/Basliel-Amsalu-${view.resume}.pdf?v=6`);
   setFilter(view.filter);
   if(updateUrl){const url=new URL(location.href);if(profile==='combined')url.searchParams.delete('profile');else url.searchParams.set('profile',profile);history.replaceState(null,'',url);}
 }
