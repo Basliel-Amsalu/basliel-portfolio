@@ -24,7 +24,7 @@
     "art": "menu",
     "selectionReason": "Combines AI with a substantial Laravel/React product workflow.",
     "featured": true,
-    "order": 2
+    "order": 3
   },
   {
     "id": "simple-rag",
@@ -76,9 +76,9 @@
     ],
     "evidence": "Supplied resume and public ProShop repository.",
     "art": "shop",
-    "selectionReason": "Clear full-stack implementation, retained until a more distinctive full-stack project replaces it.",
-    "featured": true,
-    "order": 4
+    "selectionReason": "Retained in the full catalog; Issue Atlas now provides a stronger deployed full-stack demonstration.",
+    "featured": false,
+    "order": 5
   },
   {
     "id": "pattern-miner",
@@ -105,7 +105,7 @@
     "art": "graph",
     "selectionReason": "Distinctive symbolic-AI experience beyond conventional application projects.",
     "featured": true,
-    "order": 3
+    "order": 4
   },
   {
     "id": "model-lens",
@@ -148,19 +148,19 @@
       "Cloudflare Workers"
     ],
     "repo": "https://github.com/Basliel-Amsalu/issue-atlas",
-    "demo": null,
-    "statusLabel": "Deployment pending",
-    "scope": "Built the API, SQLite schema, responsive board, and editing workflows. The Cloudflare deployment bundle is validated; the live deployment is awaiting the owner’s free hosting account connection.",
+    "demo": "https://issue-atlas.issue-atlas.workers.dev/",
+    "statusLabel": "Live demo",
+    "scope": "Built and deployed the REST API, D1/SQLite data model, responsive board, and issue-editing workflows. Verified the hosted create, update, persistence, archive, restore and workspace-isolation behavior.",
     "details": [
       "Create, edit, search, prioritize, archive, and restore issues through a real backend API.",
       "Separate browser-specific workspaces with HttpOnly cookies, parameterized SQL, expiry, and optimistic version checks.",
       "Ten API integration tests cover persistence, input boundaries, workspace isolation, response privacy, and stale edits.",
-      "The local version persists data in SQLite; the prepared deployment uses Cloudflare Workers and D1."
+      "Deployed on Cloudflare Workers with D1 storage; a local SQLite adapter runs the same parameterized queries for development and integration tests."
     ],
-    "evidence": "Public source, SQLite-backed integration tests, browser workflow checks, and Wrangler deployment dry-run.",
+    "evidence": "Public source, ten SQLite-backed integration tests, hosted API checks, and live browser verification.",
     "art": "issues",
-    "featured": false,
-    "selectionReason": "Catalog entry while hosting is pending; reassess for the shortlist after the Cloudflare deployment is verified.",
-    "order": 5
+    "featured": true,
+    "selectionReason": "A deployed full-stack application with original API/data modeling, scoped workspaces and verified persistence; replaces ProShop in the featured shortlist.",
+    "order": 2
   }
 ]
