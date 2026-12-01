@@ -22,9 +22,9 @@
     ],
     "evidence": "Public repository README and GitHub contribution activity.",
     "art": "menu",
-    "selectionReason": "Combines AI with a substantial Laravel/React product workflow.",
-    "featured": true,
-    "order": 3
+    "selectionReason": "Retained in the complete catalog and full-stack resume for Laravel/React team experience. Afterword provides a stronger independently deployed hybrid demonstration for the featured shortlist.",
+    "featured": false,
+    "order": 5
   },
   {
     "id": "simple-rag",
@@ -132,7 +132,7 @@
     "art": "evaluation",
     "featured": true,
     "selectionReason": "Verified interactive tool, meaningful evaluation logic, a free deployment, and automated correctness checks.",
-    "order": 1
+    "order": 3
   },
   {
     "id": "issue-atlas",
@@ -169,27 +169,27 @@
     "category": "hybrid",
     "label": "AI productivity SaaS prototype",
     "subtitle": "Turn a conversation into a reviewed, source-linked plan.",
-    "description": "A React and TypeScript meeting-to-action workspace with saved briefs, literal source evidence, human review, and accepted-only Markdown exports. Its Gemini integration awaits secure key setup.",
+    "description": "A React and TypeScript meeting-to-action workspace that uses Gemini to extract actions, decisions, and open questions, then grounds review in literal source quotes before exporting accepted items.",
     "stack": [
       "React",
       "TypeScript",
-      "Cloudflare D1",
-      "Gemini adapter"
+      "Gemini",
+      "Cloudflare D1"
     ],
     "repo": "https://github.com/Basliel-Amsalu/afterword",
     "demo": "https://afterword.issue-atlas.workers.dev/",
-    "statusLabel": "Live workspace · AI setup pending",
-    "scope": "Built and deployed the session-scoped workspace, D1 API, review flow and consent-gated Gemini adapter. The sample/manual workflow is verified; live AI inference remains pending owner credential setup. No account login, collaboration or billing is claimed.",
+    "statusLabel": "Live AI workspace",
+    "scope": "Built and deployed the session-scoped workspace, D1 API, structured Gemini integration, evidence validation and human review flow. Verified live AI extraction, source quotes, accepted-item persistence and browser reload behavior. This is a SaaS prototype without account login or collaboration.",
     "details": [
       "Save and reopen briefs in isolated seven-day demo sessions; version checks protect against stale overwrites.",
       "Review actions, decisions and questions beside exact source quotes. Editing resets acceptance; only accepted items appear in Markdown exports.",
-      "The server-side Gemini adapter validates literal evidence and applies atomic per-session and global inference caps. Thirteen SQLite/provider-fixture tests pass; live inference has not yet been verified.",
+      "Server-side Gemini extraction uses a structured schema, literal source-quote validation, explicit consent, and atomic per-session/global inference limits. Thirteen automated tests cover SQLite API behavior and provider failures; real extraction was also verified through the hosted API and browser.",
       "Distinct aubergine editorial design with a responsive source-and-review workspace. Deployed on free Cloudflare Workers and D1."
     ],
-    "evidence": "Public source, 13 API tests, verified hosted persistence/isolation checks, desktop/mobile review and actual Markdown download.",
+    "evidence": "Public source, 13 automated tests, two live Gemini sample checks with matching source quotes, hosted persistence/isolation checks, browser review/reload verification and actual Markdown export.",
     "art": "afterword",
-    "featured": false,
-    "selectionReason": "Included in the full catalog as an implemented milestone. Consider featuring only after live AI verification and comparing it with the current four selected projects.",
-    "order": 5
+    "featured": true,
+    "selectionReason": "A verified deployed React/TypeScript and AI workflow with original evidence validation and human review; replaces the unhosted Qurve team example in the four-project shortlist.",
+    "order": 1
   }
 ]
