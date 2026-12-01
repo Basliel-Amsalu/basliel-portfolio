@@ -51,7 +51,7 @@
     "art": "rag",
     "featured": false,
     "selectionReason": "Kept in the complete catalog; the deployed evaluation workbench offers a stronger interactive demonstration.",
-    "order": 6
+    "order": 7
   },
   {
     "id": "proshop",
@@ -78,7 +78,7 @@
     "art": "shop",
     "selectionReason": "Retained in the full catalog; Issue Atlas now provides a stronger deployed full-stack demonstration.",
     "featured": false,
-    "order": 5
+    "order": 6
   },
   {
     "id": "pattern-miner",
@@ -162,5 +162,34 @@
     "featured": true,
     "selectionReason": "A deployed full-stack application with original API/data modeling, scoped workspaces and verified persistence; replaces ProShop in the featured shortlist.",
     "order": 2
+  },
+  {
+    "id": "afterword",
+    "title": "Afterword",
+    "category": "hybrid",
+    "label": "AI productivity SaaS prototype",
+    "subtitle": "Turn a conversation into a reviewed, source-linked plan.",
+    "description": "A React and TypeScript meeting-to-action workspace with saved briefs, literal source evidence, human review, and accepted-only Markdown exports. Its Gemini integration awaits secure key setup.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Cloudflare D1",
+      "Gemini adapter"
+    ],
+    "repo": "https://github.com/Basliel-Amsalu/afterword",
+    "demo": "https://afterword.issue-atlas.workers.dev/",
+    "statusLabel": "Live workspace · AI setup pending",
+    "scope": "Built and deployed the session-scoped workspace, D1 API, review flow and consent-gated Gemini adapter. The sample/manual workflow is verified; live AI inference remains pending owner credential setup. No account login, collaboration or billing is claimed.",
+    "details": [
+      "Save and reopen briefs in isolated seven-day demo sessions; version checks protect against stale overwrites.",
+      "Review actions, decisions and questions beside exact source quotes. Editing resets acceptance; only accepted items appear in Markdown exports.",
+      "The server-side Gemini adapter validates literal evidence and applies atomic per-session and global inference caps. Thirteen SQLite/provider-fixture tests pass; live inference has not yet been verified.",
+      "Distinct aubergine editorial design with a responsive source-and-review workspace. Deployed on free Cloudflare Workers and D1."
+    ],
+    "evidence": "Public source, 13 API tests, verified hosted persistence/isolation checks, desktop/mobile review and actual Markdown download.",
+    "art": "afterword",
+    "featured": false,
+    "selectionReason": "Included in the full catalog as an implemented milestone. Consider featuring only after live AI verification and comparing it with the current four selected projects.",
+    "order": 5
   }
 ]
