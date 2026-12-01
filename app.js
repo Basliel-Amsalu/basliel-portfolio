@@ -4,6 +4,7 @@ const views = {
   ai: {intro: 'I’m Basliel, an AI engineer exploring pattern mining, symbolic intelligence, and practical machine learning applications.', resume: 'AI-Engineer', filter: 'ai'}
 };
 const art = {
+  tracefind: '<div class="trace-study"><div class="trace-study-bar">tracefind<span>RETRIEVAL LAB</span></div><div class="trace-study-work"><aside>SOURCES<i></i><i></i><i></i></aside><section><strong>Find the passage.<em>Keep the proof.</em></strong><div class="trace-mini-query">prevent duplicate events</div><div class="trace-mini-result"><b>reliable-webhooks.md</b><span>RRF 0.0325</span><p>Store a unique event identifier and apply each event once.</p></div></section></div></div>',
   recall: '<div class="recall-study"><div class="recall-study-brand">RECALL<br>RELAY<span>SMALL CARDS. STRONGER RECALL.</span></div><div class="recall-study-card"><small>THE QUESTION</small><strong>What does<br>idempotent mean?</strong><p>Try before you flip.</p><div><span>AGAIN</span><span>GOOD</span><span>EASY</span></div></div></div>',
   afterword: '<div class="afterword-study"><div class="afterword-masthead">afterword<span>·</span><small>LEAVE WITH A PLAN</small></div><div class="afterword-pages"><div><em>The conversation.</em><p>Sara will finish the onboarding copy by Thursday.</p><hr><p>Who will own support during the pilot?</p></div><div><em>The next chapter.</em><section><b>Finish the onboarding copy</b><small>Sara · Thursday</small><span>REVIEWED</span></section></div></div></div>',
   issues: '<div class="atlas-study"><div class="atlas-study-heading"><strong>atlas /</strong><span>THE ISSUE BOARD</span></div><div class="atlas-study-columns"><div><span>BACKLOG</span><section>Make the next step clear<small>Product · Medium</small></section></div><div><span>IN PROGRESS</span><section>Connect the moving parts<small>Engineering · High</small></section></div><div><span>DONE</span><section>Ship the small details<small>Quality · High</small></section></div></div></div>',
@@ -62,7 +63,7 @@ $('#project-search').addEventListener('input',renderProjects);
 $('#year').textContent=new Date().getFullYear();
 async function load(){
   try{
-    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=9'),fetch('data/projects.json?v=11')]);
+    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=9'),fetch('data/projects.json?v=12')]);
     if(!profileResponse.ok||!projectResponse.ok)throw Error('Content unavailable');
     const profile=await profileResponse.json();projects=await projectResponse.json();
     if(catalogMode){renderProjects();return;}
