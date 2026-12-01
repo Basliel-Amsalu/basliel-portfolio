@@ -220,5 +220,34 @@
     "featured": false,
     "selectionReason": "Adds Telegram/event-processing breadth to the full catalog. The current four featured projects remain complementary and more directly relevant to the three resume targets.",
     "order": 8
+  },
+  {
+    "id": "tracefind",
+    "title": "Tracefind",
+    "category": "ai",
+    "label": "Python + semantic retrieval",
+    "subtitle": "Find the passage. Keep the proof.",
+    "description": "A Python retrieval lab comparing BM25, local Model2Vec embeddings and reciprocal-rank fusion, with exact source offsets, browser-scoped temporary collections and inspectable ranking signals.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Model2Vec",
+      "BM25 / RRF"
+    ],
+    "repo": "https://github.com/Basliel-Amsalu/tracefind",
+    "demo": null,
+    "statusLabel": "Tested locally · hosting pending",
+    "scope": "Built the retrieval engine, pinned CPU model pipeline, bounded FastAPI service and source-inspection interface. Twenty automated tests and real-model local checks pass. Free Render deployment is pending account connection; no public app URL is claimed.",
+    "details": [
+      "Compare lexical BM25, cosine similarity over 256-dimensional embeddings, and reciprocal-rank fusion without treating ranking scores as confidence.",
+      "Chunk original text with exact Unicode character offsets; inspect highlighted source spans and export a traceable JSON search report.",
+      "Keep collections in bounded 30-minute sessions with opaque HttpOnly cookies, version-safe replacement, streamed input limits and browser-isolation checks.",
+      "Twenty automated tests cover retrieval math, exact citation ranges, concurrent replacement, expiry, rate limits and request validation. Nine real-model sample/method checks passed locally; these are smoke checks, not a general retrieval benchmark."
+    ],
+    "evidence": "Public implementation, 20 automated tests, real pinned-model local HTTP checks and browser verification of search modes, indexing and Unicode source inspection. Hosting pending.",
+    "art": "tracefind",
+    "featured": false,
+    "selectionReason": "Included as a locally verified implementation milestone. Reassess featured/resume selection only after free hosting is verified.",
+    "order": 9
   }
 ]
