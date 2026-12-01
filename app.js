@@ -4,6 +4,7 @@ const views = {
   ai: {intro: 'I’m Basliel, an AI engineer exploring pattern mining, symbolic intelligence, and practical machine learning applications.', resume: 'AI-Engineer', filter: 'ai'}
 };
 const art = {
+  recall: '<div class="recall-study"><div class="recall-study-brand">RECALL<br>RELAY<span>SMALL CARDS. STRONGER RECALL.</span></div><div class="recall-study-card"><small>THE QUESTION</small><strong>What does<br>idempotent mean?</strong><p>Try before you flip.</p><div><span>AGAIN</span><span>GOOD</span><span>EASY</span></div></div></div>',
   afterword: '<div class="afterword-study"><div class="afterword-masthead">afterword<span>·</span><small>LEAVE WITH A PLAN</small></div><div class="afterword-pages"><div><em>The conversation.</em><p>Sara will finish the onboarding copy by Thursday.</p><hr><p>Who will own support during the pilot?</p></div><div><em>The next chapter.</em><section><b>Finish the onboarding copy</b><small>Sara · Thursday</small><span>REVIEWED</span></section></div></div></div>',
   issues: '<div class="atlas-study"><div class="atlas-study-heading"><strong>atlas /</strong><span>THE ISSUE BOARD</span></div><div class="atlas-study-columns"><div><span>BACKLOG</span><section>Make the next step clear<small>Product · Medium</small></section></div><div><span>IN PROGRESS</span><section>Connect the moving parts<small>Engineering · High</small></section></div><div><span>DONE</span><section>Ship the small details<small>Quality · High</small></section></div></div></div>',
   evaluation: '<div class="eval-study"><div class="eval-study-top"><span>MODEL LENS</span><span>THRESHOLD 0.50</span></div><div class="eval-study-content"><div class="eval-mini-matrix"><span>TN<strong>8</strong></span><span>FP<strong>2</strong></span><span>FN<strong>2</strong></span><span>TP<strong>8</strong></span></div><svg viewBox="0 0 170 120"><path d="M15 105H160M15 105V10" fill="none" stroke="#46594e"/><path d="M15 105 160 10" fill="none" stroke="#566257" stroke-dasharray="4 4"/><path d="M15 105V70H30V45H60V24H100V10H160" fill="none" stroke="#b6f76b" stroke-width="3"/><circle cx="60" cy="24" r="4" fill="#baa7f5"/></svg></div><div class="eval-study-bottom">Precision · Recall · Ranking</div></div>',
@@ -61,7 +62,7 @@ $('#project-search').addEventListener('input',renderProjects);
 $('#year').textContent=new Date().getFullYear();
 async function load(){
   try{
-    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=9'),fetch('data/projects.json?v=9')]);
+    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=9'),fetch('data/projects.json?v=10')]);
     if(!profileResponse.ok||!projectResponse.ok)throw Error('Content unavailable');
     const profile=await profileResponse.json();projects=await projectResponse.json();
     if(catalogMode){renderProjects();return;}
