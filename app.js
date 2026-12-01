@@ -62,7 +62,7 @@ $('#project-search').addEventListener('input',renderProjects);
 $('#year').textContent=new Date().getFullYear();
 async function load(){
   try{
-    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=9'),fetch('data/projects.json?v=10')]);
+    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=9'),fetch('data/projects.json?v=11')]);
     if(!profileResponse.ok||!projectResponse.ok)throw Error('Content unavailable');
     const profile=await profileResponse.json();projects=await projectResponse.json();
     if(catalogMode){renderProjects();return;}
@@ -76,4 +76,5 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.08});
   document.documentElement.classList.add('motion-ready');document.querySelectorAll('.section-head,.about-grid,.experience-list,.contact-section').forEach(el=>{el.classList.add('reveal');observer.observe(el);});
 }
+
 
