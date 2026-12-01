@@ -86,6 +86,13 @@
   },
   "resumeProjects": [
     {
+      "id": "tracefind",
+      "name": "Tracefind",
+      "stack": "Python / FastAPI / Embeddings / BM25 / RRF",
+      "description": "Built a CPU retrieval service combining BM25, Model2Vec embeddings, and rank fusion, with exact source citations, isolated sessions, and bounded FastAPI endpoints.",
+      "url": "https://github.com/Basliel-Amsalu/tracefind"
+    },
+    {
       "id": "afterword",
       "name": "Afterword",
       "stack": "React / TypeScript / Gemini / Cloudflare D1",
