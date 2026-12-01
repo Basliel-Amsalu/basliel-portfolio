@@ -4,6 +4,7 @@ const views = {
   ai: {intro: 'I’m Basliel, an AI engineer exploring pattern mining, symbolic intelligence, and practical machine learning applications.', resume: 'AI-Engineer', filter: 'ai'}
 };
 const art = {
+  afterword: '<div class="afterword-study"><div class="afterword-masthead">afterword<span>·</span><small>LEAVE WITH A PLAN</small></div><div class="afterword-pages"><div><em>The conversation.</em><p>Sara will finish the onboarding copy by Thursday.</p><hr><p>Who will own support during the pilot?</p></div><div><em>The next chapter.</em><section><b>Finish the onboarding copy</b><small>Sara · Thursday</small><span>REVIEWED</span></section></div></div></div>',
   issues: '<div class="atlas-study"><div class="atlas-study-heading"><strong>atlas /</strong><span>THE ISSUE BOARD</span></div><div class="atlas-study-columns"><div><span>BACKLOG</span><section>Make the next step clear<small>Product · Medium</small></section></div><div><span>IN PROGRESS</span><section>Connect the moving parts<small>Engineering · High</small></section></div><div><span>DONE</span><section>Ship the small details<small>Quality · High</small></section></div></div></div>',
   evaluation: '<div class="eval-study"><div class="eval-study-top"><span>MODEL LENS</span><span>THRESHOLD 0.50</span></div><div class="eval-study-content"><div class="eval-mini-matrix"><span>TN<strong>8</strong></span><span>FP<strong>2</strong></span><span>FN<strong>2</strong></span><span>TP<strong>8</strong></span></div><svg viewBox="0 0 170 120"><path d="M15 105H160M15 105V10" fill="none" stroke="#46594e"/><path d="M15 105 160 10" fill="none" stroke="#566257" stroke-dasharray="4 4"/><path d="M15 105V70H30V45H60V24H100V10H160" fill="none" stroke="#b6f76b" stroke-width="3"/><circle cx="60" cy="24" r="4" fill="#baa7f5"/></svg></div><div class="eval-study-bottom">Precision · Recall · Ranking</div></div>',
   menu: '<div class="menu-device"><div class="mini-wordmark">qurve<em>.</em></div><div class="menu-plate"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-pill">Explore the menu</div></div><div class="order-ticket"><div class="ticket-label">THE KITCHEN VIEW</div><div class="ticket-title">A connected table.</div><div class="ticket-item">Menu · Order · Prepare</div><div class="ticket-status">A real-time workflow</div></div>',
@@ -39,7 +40,7 @@ function renderProjects(){
   filtered.forEach(p=>{
     const card=element('article','project-card');
     const visual=element('div','project-art art-'+p.art);visual.setAttribute('aria-hidden','true');visual.innerHTML=art[p.art]||art.graph;visual.append(element('span','art-caption','INTERFACE STUDY / ILLUSTRATION'));card.append(visual);
-    const meta=element('div','project-meta');meta.append(element('span','project-label',p.label),element('span','project-note',p.demo?'Live demo':p.statusLabel||'Code & case study'));card.append(meta,element('h3','',p.title),element('p','project-subtitle',p.description));
+    const meta=element('div','project-meta');meta.append(element('span','project-label',p.label),element('span','project-note',p.statusLabel||(p.demo?'Live demo':'Code & case study')));card.append(meta,element('h3','',p.title),element('p','project-subtitle',p.description));
     const tags=element('div','tags');p.stack.forEach(s=>tags.append(element('span','',s)));card.append(tags);
     const links=element('div','project-links');const details=element('button','details-button','Inside the project');details.type='button';details.setAttribute('aria-label',`Read project notes for ${p.title}`);details.addEventListener('click',()=>showProject(p));links.append(details,externalLink('Source code',p.repo));if(p.demo)links.append(externalLink('Try the demo',p.demo));card.append(links);grid.append(card);
   });
@@ -60,7 +61,7 @@ $('#project-search').addEventListener('input',renderProjects);
 $('#year').textContent=new Date().getFullYear();
 async function load(){
   try{
-    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=7'),fetch('data/projects.json?v=7')]);
+    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=7'),fetch('data/projects.json?v=8')]);
     if(!profileResponse.ok||!projectResponse.ok)throw Error('Content unavailable');
     const profile=await profileResponse.json();projects=await projectResponse.json();
     if(catalogMode){renderProjects();return;}
