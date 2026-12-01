@@ -142,7 +142,7 @@ variants = {
         'title': 'AI Engineer & Full-Stack Developer',
         'specialty': 'INTELLIGENCE / APPLICATIONS',
         'summary': 'AI engineer and full-stack developer working across symbolic intelligence and web applications. Contributed to AGI pattern mining at iCog Labs and built Laravel/React ERP software at Recite Labs.',
-        'projects': ['issue-atlas', 'model-lens'],
+        'projects': ['afterword', 'issue-atlas'],
         'toolkit': [('Applications', 'React, TypeScript, Laravel, Inertia, Express.js'), ('AI & data', 'Machine learning, RAG, pattern mining, data science'), ('Data & workflow', 'MySQL, MongoDB, Neo4j, Git')],
     },
     'Full-Stack': {
@@ -156,7 +156,7 @@ variants = {
         'title': 'AI Engineer',
         'specialty': 'SYMBOLIC AI / APPLIED ML',
         'summary': 'AI engineer working on pattern mining within an AGI system at iCog Labs. Builds practical tools for document retrieval and model evaluation, supported by a software engineering background in full-stack applications.',
-        'projects': ['model-lens', 'simple-rag'],
+        'projects': ['afterword', 'model-lens'],
         'toolkit': [('AI foundations', 'Machine learning, deep learning, pattern mining, data science'), ('Applied systems', 'RAG, document retrieval, embeddings, ChromaDB'), ('Engineering', 'Python, React, Laravel, MongoDB, Neo4j, Git')],
     },
 }
@@ -206,3 +206,4 @@ for key, variant in variants.items():
     c.drawString(X, 20, 'BASLIEL AMSALU / ' + variant['title'].upper())
     c.save()
     print(f'{path.name} | main bottom={y:.1f}pt')
+

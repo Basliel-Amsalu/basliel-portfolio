@@ -86,6 +86,13 @@
   },
   "resumeProjects": [
     {
+      "id": "afterword",
+      "name": "Afterword",
+      "stack": "React / TypeScript / Gemini / Cloudflare D1",
+      "description": "Built a meeting-to-action workspace with structured Gemini extraction, source-quote validation, human review, and session-scoped persistence. Exported only accepted items.",
+      "url": "https://github.com/Basliel-Amsalu/afterword"
+    },
+    {
       "id": "issue-atlas",
       "name": "Issue Atlas",
       "stack": "JavaScript / REST API / SQLite / Cloudflare D1",
