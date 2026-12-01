@@ -24,7 +24,7 @@
     "art": "menu",
     "selectionReason": "Retained in the complete catalog and full-stack resume for Laravel/React team experience. Afterword provides a stronger independently deployed hybrid demonstration for the featured shortlist.",
     "featured": false,
-    "order": 5
+    "order": 6
   },
   {
     "id": "simple-rag",
@@ -51,7 +51,7 @@
     "art": "rag",
     "featured": false,
     "selectionReason": "Kept in the complete catalog; the deployed evaluation workbench offers a stronger interactive demonstration.",
-    "order": 7
+    "order": 8
   },
   {
     "id": "proshop",
@@ -78,7 +78,7 @@
     "art": "shop",
     "selectionReason": "Retained in the full catalog; Issue Atlas now provides a stronger deployed full-stack demonstration.",
     "featured": false,
-    "order": 6
+    "order": 7
   },
   {
     "id": "pattern-miner",
@@ -130,9 +130,9 @@
     ],
     "evidence": "Public project source and automated tests.",
     "art": "evaluation",
-    "featured": true,
-    "selectionReason": "Verified interactive tool, meaningful evaluation logic, a free deployment, and automated correctness checks.",
-    "order": 3
+    "featured": false,
+    "selectionReason": "Retained in the full catalog and AI resume for evaluation-engine depth. Tracefind adds a stronger deployed Python inference service to the featured shortlist.",
+    "order": 5
   },
   {
     "id": "issue-atlas",
@@ -161,7 +161,7 @@
     "art": "issues",
     "featured": true,
     "selectionReason": "A deployed full-stack application with original API/data modeling, scoped workspaces and verified persistence; replaces ProShop in the featured shortlist.",
-    "order": 2
+    "order": 3
   },
   {
     "id": "afterword",
@@ -219,7 +219,7 @@
     "art": "recall",
     "featured": false,
     "selectionReason": "Adds Telegram/event-processing breadth to the full catalog. The current four featured projects remain complementary and more directly relevant to the three resume targets.",
-    "order": 8
+    "order": 9
   },
   {
     "id": "tracefind",
@@ -235,19 +235,19 @@
       "BM25 / RRF"
     ],
     "repo": "https://github.com/Basliel-Amsalu/tracefind",
-    "demo": null,
-    "statusLabel": "Tested locally · hosting pending",
-    "scope": "Built the retrieval engine, pinned CPU model pipeline, bounded FastAPI service and source-inspection interface. Twenty automated tests and real-model local checks pass. Free Render deployment is pending account connection; no public app URL is claimed.",
+    "demo": "https://tracefind.onrender.com/",
+    "statusLabel": "Live CPU retrieval lab",
+    "scope": "Built and deployed the Python retrieval engine, pinned CPU embedding pipeline, bounded FastAPI service and source-inspection interface. Verified BM25/semantic/hybrid search, Unicode source ranges, hosted indexing, session isolation and stale-version rejection. No generated answers or general accuracy benchmark is claimed.",
     "details": [
       "Compare lexical BM25, cosine similarity over 256-dimensional embeddings, and reciprocal-rank fusion without treating ranking scores as confidence.",
       "Chunk original text with exact Unicode character offsets; inspect highlighted source spans and export a traceable JSON search report.",
       "Keep collections in bounded 30-minute sessions with opaque HttpOnly cookies, version-safe replacement, streamed input limits and browser-isolation checks.",
-      "Twenty automated tests cover retrieval math, exact citation ranges, concurrent replacement, expiry, rate limits and request validation. Nine real-model sample/method checks passed locally; these are smoke checks, not a general retrieval benchmark."
+      "Twenty automated tests cover retrieval math, Unicode citation ranges, concurrent replacement, expiry, rate limits and request validation. Linux Docker startup and real-model HTTP checks passed under 512 MB; hosted retrieval, indexing and isolation checks also passed."
     ],
-    "evidence": "Public implementation, 20 automated tests, real pinned-model local HTTP checks and browser verification of search modes, indexing and Unicode source inspection. Hosting pending.",
+    "evidence": "Public source, 20 automated tests, successful Linux Docker verification under 512 MB, real pinned-model hosted HTTP checks and live browser semantic/source-inspection verification.",
     "art": "tracefind",
-    "featured": false,
-    "selectionReason": "Included as a locally verified implementation milestone. Reassess featured/resume selection only after free hosting is verified.",
-    "order": 9
+    "featured": true,
+    "selectionReason": "A deployed Python AI service with original retrieval math, local CPU inference and source provenance; replaces Model Lens in the featured shortlist while Model Lens remains useful for the AI resume.",
+    "order": 2
   }
 ]
