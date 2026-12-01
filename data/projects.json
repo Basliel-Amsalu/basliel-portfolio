@@ -191,5 +191,34 @@
     "featured": true,
     "selectionReason": "A verified deployed React/TypeScript and AI workflow with original evidence validation and human review; replaces the unhosted Qurve team example in the four-project shortlist.",
     "order": 1
+  },
+  {
+    "id": "recall-relay",
+    "title": "Recall Relay",
+    "category": "fullstack",
+    "label": "Telegram bot + learning tool",
+    "subtitle": "A small study habit, carried between cards and chat.",
+    "description": "A Telegram flashcard bot with persistent review schedules, duplicate-update protection, version-safe grading, and a durable reply outbox. A separate browser practice room shares the same scheduling rules.",
+    "stack": [
+      "Telegram Bot API",
+      "JavaScript",
+      "Cloudflare D1",
+      "GitHub Actions"
+    ],
+    "repo": "https://github.com/Basliel-Amsalu/recall-relay",
+    "demo": "https://basliel-amsalu.github.io/recall-relay/",
+    "statusLabel": "Live practice · private bot connected",
+    "scope": "Built the Telegram webhook processor, D1 data model, review scheduler, bounded delivery retries, secure setup helper and responsive browser practice companion. The public practice room and owner-only Telegram bot store separate decks. Welcome delivery is verified; the complete live review test is pending.",
+    "details": [
+      "Capture a question and answer, request the oldest due card, reveal it, and grade Again/Good/Easy. Repeated updates and stale buttons cannot grade a card twice.",
+      "Process update receipts, card mutations and outgoing replies in one atomic database batch. Lease queued replies and retry transient failures, with a bounded attempt count.",
+      "The public practice room supports browser-local decks, answer reveal, review history, archive/restore and validated JSON backups. It is separate from Telegram storage.",
+      "Fourteen automated tests cover review intervals, SQLite command processing, concurrent grades, destination checks, retries, malformed imports and storage recovery. The bot is restricted to one explicitly configured private chat."
+    ],
+    "evidence": "Public source, 14 automated tests, verified welcome delivery receipt, successful GitHub Pages workflow, desktop/mobile browser checks and actual backup download validation.",
+    "art": "recall",
+    "featured": false,
+    "selectionReason": "Adds Telegram/event-processing breadth to the full catalog. The current four featured projects remain complementary and more directly relevant to the three resume targets.",
+    "order": 8
   }
 ]
