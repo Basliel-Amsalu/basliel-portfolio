@@ -24,7 +24,7 @@
     "art": "menu",
     "selectionReason": "Retained in the complete catalog and full-stack resume for Laravel/React team experience. Afterword provides a stronger independently deployed hybrid demonstration for the featured shortlist.",
     "featured": false,
-    "order": 7
+    "order": 8
   },
   {
     "id": "simple-rag",
@@ -51,7 +51,7 @@
     "art": "rag",
     "featured": false,
     "selectionReason": "Kept in the complete catalog; the deployed evaluation workbench offers a stronger interactive demonstration.",
-    "order": 9
+    "order": 10
   },
   {
     "id": "proshop",
@@ -78,7 +78,7 @@
     "art": "shop",
     "selectionReason": "Retained in the full catalog; Issue Atlas now provides a stronger deployed full-stack demonstration.",
     "featured": false,
-    "order": 8
+    "order": 9
   },
   {
     "id": "pattern-miner",
@@ -105,7 +105,7 @@
     "art": "graph",
     "selectionReason": "Retained as collaborative symbolic-AI career evidence in the complete catalog and professional experience. Ruleloom adds a directly inspectable, independently implemented reasoning demo to the four-project shortlist.",
     "featured": false,
-    "order": 5
+    "order": 6
   },
   {
     "id": "model-lens",
@@ -132,7 +132,7 @@
     "art": "evaluation",
     "featured": false,
     "selectionReason": "Retained in the complete catalog for model-evaluation work. Ruleloom now complements Tracefind more directly in the AI resume with original symbolic inference and proof inspection.",
-    "order": 6
+    "order": 7
   },
   {
     "id": "issue-atlas",
@@ -159,9 +159,9 @@
     ],
     "evidence": "Public source, ten SQLite-backed integration tests, hosted API checks, and live browser verification.",
     "art": "issues",
-    "featured": true,
-    "selectionReason": "A deployed full-stack application with original API/data modeling, scoped workspaces and verified persistence; replaces ProShop in the featured shortlist.",
-    "order": 3
+    "featured": false,
+    "selectionReason": "Retained as a verified API/database project in the complete catalog. Slotwell adds a stronger React/TypeScript product demo with original slot-locking, idempotent booking and revocable guest-access decisions to the featured shortlist and full-stack resume.",
+    "order": 5
   },
   {
     "id": "afterword",
@@ -219,7 +219,7 @@
     "art": "recall",
     "featured": false,
     "selectionReason": "Adds Telegram/event-processing breadth to the full catalog. The current four featured projects remain complementary and more directly relevant to the three resume targets.",
-    "order": 10
+    "order": 11
   },
   {
     "id": "tracefind",
@@ -277,7 +277,7 @@
     "art": "ledger",
     "featured": false,
     "selectionReason": "Adds offline storage and inventory-invariant breadth to the catalog. The four featured projects prioritize a deployed backend, practical AI workflow, retrieval and inspectable symbolic reasoning.",
-    "order": 11
+    "order": 12
   },
   {
     "id": "ruleloom",
@@ -307,5 +307,34 @@
     "featured": true,
     "selectionReason": "An independently implemented, deployed symbolic reasoning tool with original language validation, inference/provenance decisions and an inspectable demo. Complements the AI workflow, Python retrieval service and full-stack backend in the four-project shortlist.",
     "order": 4
+  },
+  {
+    "id": "slotwell",
+    "title": "Slotwell",
+    "category": "fullstack",
+    "label": "Full-stack SaaS prototype",
+    "subtitle": "Good space. A shared plan.",
+    "description": "A React and TypeScript room-booking workspace with atomic D1 slot reservations, idempotent retries, version-safe cancellation and revocable read-only guest links. A shared schedule with server-enforced boundaries.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Cloudflare D1",
+      "Transactional SQL"
+    ],
+    "repo": "https://github.com/Basliel-Amsalu/slotwell",
+    "demo": "https://slotwell.issue-atlas.workers.dev/",
+    "statusLabel": "Live booking workspace",
+    "scope": "Built the React scheduling interface, scoped Worker API, SQLite/D1 slot-lock model, idempotency protocol, activity history and hashed guest-link/session flow. Deployed and verified hosted concurrency, isolation, guest denial and revocation. This is a seven-day anonymous-workspace SaaS prototype without accounts, recovery or billing.",
+    "details": [
+      "Reserve half-hour slots in three fictional rooms. A unique resource/time key and one transactional batch prevent overlapping reservations and roll back every partial slot, booking header and activity event on conflict.",
+      "Acknowledge identical committed request keys without duplicating bookings, including retries after the original start time. Preserve canceled history, reject stale versions and release occupied slots atomically.",
+      "Use HttpOnly hashed-capability sessions and workspace-scoped queries. Guest links exchange for read-only sessions, expire within 24 hours and are denied after revocation; owner access cannot be silently downgraded.",
+      "18 SQLite-backed API tests plus real hosted HTTP races verify conflicts, retry behavior, role boundaries, expiry, quotas and rollback. Browser checks verify create/reload/cancel/history, link controls and actual 390/1440-pixel layouts."
+    ],
+    "evidence": "Public source, passing Linux test/typecheck/build/Worker-packaging CI, 18 API tests, hosted concurrent overlap and guest-revocation checks, and real browser scheduling/persistence/mobile verification.",
+    "art": "booking",
+    "featured": true,
+    "selectionReason": "A verified React/TypeScript product with original transactional slot ownership, request replay and revocable guest-permission behavior. Replaces the simpler Issue Atlas demo while complementing the AI workflow, Python retrieval service and symbolic reasoning tool.",
+    "order": 3
   }
 ]

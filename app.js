@@ -4,6 +4,7 @@ const views = {
   ai: {intro: 'I’m Basliel, an AI engineer exploring pattern mining, symbolic intelligence, and practical machine learning applications.', resume: 'AI-Engineer', filter: 'ai'}
 };
 const art = {
+  booking: '<div class="slot-study"><div class="slot-wordmark">slotwell<span>GOOD SPACE. A SHARED PLAN.</span></div><div class="slot-date"><strong>Thursday, 3 December.</strong><span>EAT / UTC+3</span></div><div class="slot-week"><span>WED<b>2</b></span><span class="chosen">THU<b>3</b></span><span>FRI<b>4</b></span><span>SAT<b>5</b></span><span>SUN<b>6</b></span></div><div class="slot-mini-board"><div><b>Cedar studio</b><span class="slot-event">Design catch-up<small>09:00–10:00</small></span></div><div><b>Workshop</b><span class="slot-event second">Makers session<small>11:00–12:00</small></span></div></div></div>',
   proof: '<div class="rule-study"><div class="rule-study-brand">ruleloom<span>A SYMBOLIC REASONING LAB</span></div><strong class="rule-study-title">See why it follows.</strong><svg viewBox="0 0 410 160"><g fill="none" stroke="#8b9de2" stroke-width="2"><path d="M100 38h40v42h30M100 122h40V80M265 80h40"/></g><rect x="5" y="16" width="100" height="44" rx="4" fill="#fff0e5" stroke="#d58552"/><rect x="5" y="100" width="100" height="44" rx="4" fill="#fff0e5" stroke="#d58552"/><rect x="170" y="58" width="100" height="44" rx="4" fill="#edf1ff" stroke="#7990df"/><rect x="305" y="58" width="100" height="44" rx="4" fill="#214aeb"/><g font-family="monospace" font-size="9" text-anchor="middle" fill="#18233d"><text x="55" y="42">down(database)</text><text x="55" y="125">depends(...)</text><text x="220" y="84">affected(payments)</text><text x="355" y="84" fill="white">affected(checkout)</text></g></svg><div class="rule-study-foot"><span>SUPPLIED FACTS</span><span>TRACEABLE CONSEQUENCES</span></div></div>',
   ledger: '<div class="ledger-study"><div class="ledger-wordmark">tallygrove<span>THE SMALL-SHOP LEDGER</span></div><div class="ledger-position"><strong>A little order<br>for your stock.</strong><div><span>74<small>UNITS ON HAND</small></span><span>2<small>NEED ATTENTION</small></span></div></div><div class="ledger-line"><b>Highland coffee</b><span>28 units</span></div><div class="ledger-line"><b>Black tea</b><span>4 units · low</span></div><div class="ledger-line"><b>Wildflower honey</b><span>12 units</span></div></div>',
   tracefind: '<div class="trace-study"><div class="trace-study-bar">tracefind<span>RETRIEVAL LAB</span></div><div class="trace-study-work"><aside>SOURCES<i></i><i></i><i></i></aside><section><strong>Find the passage.<em>Keep the proof.</em></strong><div class="trace-mini-query">prevent duplicate events</div><div class="trace-mini-result"><b>reliable-webhooks.md</b><span>RRF 0.0325</span><p>Store a unique event identifier and apply each event once.</p></div></section></div></div>',
@@ -55,7 +56,7 @@ function setFilter(filter){currentFilter=filter;document.querySelectorAll('[data
 function setProfile(profile,updateUrl=true){
   if(!views[profile])profile='combined';currentProfile=profile;const view=views[profile];
   $('#hero-intro').textContent=view.intro;document.querySelectorAll('[data-profile]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.profile===profile)));
-  ['#hero-resume','#experience-resume','#contact-resume'].forEach(id=>$(id).href=`resumes/Basliel-Amsalu-${view.resume}.pdf?v=${view.resume === 'AI-Engineer' ? 15 : 13}`);
+  ['#hero-resume','#experience-resume','#contact-resume'].forEach(id=>$(id).href=`resumes/Basliel-Amsalu-${view.resume}.pdf?v=${view.resume === 'AI-Engineer' ? 15 : view.resume === 'Full-Stack' ? 16 : 13}`);
   setFilter(view.filter);
   if(updateUrl){const url=new URL(location.href);if(profile==='combined')url.searchParams.delete('profile');else url.searchParams.set('profile',profile);history.replaceState(null,'',url);}
 }
@@ -65,7 +66,7 @@ $('#project-search').addEventListener('input',renderProjects);
 $('#year').textContent=new Date().getFullYear();
 async function load(){
   try{
-    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=15'),fetch('data/projects.json?v=15')]);
+    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=16'),fetch('data/projects.json?v=16')]);
     if(!profileResponse.ok||!projectResponse.ok)throw Error('Content unavailable');
     const profile=await profileResponse.json();projects=await projectResponse.json();
     if(catalogMode){renderProjects();return;}
