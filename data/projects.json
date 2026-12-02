@@ -249,5 +249,34 @@
     "featured": true,
     "selectionReason": "A deployed Python AI service with original retrieval math, local CPU inference and source provenance; replaces Model Lens in the featured shortlist while Model Lens remains useful for the AI resume.",
     "order": 2
+  },
+  {
+    "id": "tallygrove",
+    "title": "Tallygrove",
+    "category": "fullstack",
+    "label": "Offline web engineering",
+    "subtitle": "A little order for your stock, even without a connection.",
+    "description": "A browser-local inventory ledger that saves stock and journal entries atomically, rejects stale-tab writes and oversales, and restores backups only after replaying every stock movement.",
+    "stack": [
+      "JavaScript",
+      "IndexedDB",
+      "Service Workers",
+      "GitHub Pages"
+    ],
+    "repo": "https://github.com/Basliel-Amsalu/tallygrove",
+    "demo": "https://basliel-amsalu.github.io/tallygrove/",
+    "statusLabel": "Browser-local inventory demo",
+    "scope": "Built the inventory command model, transactional browser store, append-only movement journal, reversal rules, reconciled backup importer and offline app shell. This is a bounded single-device demo without a backend, synchronization or accounting claims.",
+    "details": [
+      "Record whole-unit receipts, sales and absolute stock counts with integer minor-unit prices. Stock cannot go negative; historical journal prices survive later catalog edits.",
+      "Serialize IndexedDB read/write transactions and reject stale revisions so competing tabs cannot silently overwrite stock. A movement and its resulting balance commit together.",
+      "Append reasoned reversals instead of deleting journal entries. Replay imported movements from zero and verify each running balance before atomically replacing the ledger.",
+      "Thirteen domain tests and six actual-browser IndexedDB integration tests passed. Browser checks verified posting, oversale rejection, reversal, reload persistence, downloaded JSON, corrupt-file rejection and valid restore. The cached app also reopened and saved stock after its local server stopped."
+    ],
+    "evidence": "Public source, 13 domain tests, six real IndexedDB integration checks and browser inventory/backup/offline verification. Measured 762 px and 1280 px layouts had no horizontal overflow; the requested phone-size override was unavailable.",
+    "art": "ledger",
+    "featured": false,
+    "selectionReason": "Adds browser storage, offline behavior and inventory-invariant breadth to the complete catalog. The featured shortlist retains the complementary deployed backend, AI workflow, retrieval and collaborative symbolic-AI projects; the current resume selections remain stronger for their target roles.",
+    "order": 10
   }
 ]
