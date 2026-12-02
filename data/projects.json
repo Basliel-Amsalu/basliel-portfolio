@@ -24,7 +24,7 @@
     "art": "menu",
     "selectionReason": "Retained in the complete catalog and full-stack resume for Laravel/React team experience. Afterword provides a stronger independently deployed hybrid demonstration for the featured shortlist.",
     "featured": false,
-    "order": 6
+    "order": 7
   },
   {
     "id": "simple-rag",
@@ -51,7 +51,7 @@
     "art": "rag",
     "featured": false,
     "selectionReason": "Kept in the complete catalog; the deployed evaluation workbench offers a stronger interactive demonstration.",
-    "order": 8
+    "order": 9
   },
   {
     "id": "proshop",
@@ -78,7 +78,7 @@
     "art": "shop",
     "selectionReason": "Retained in the full catalog; Issue Atlas now provides a stronger deployed full-stack demonstration.",
     "featured": false,
-    "order": 7
+    "order": 8
   },
   {
     "id": "pattern-miner",
@@ -103,9 +103,9 @@
     ],
     "evidence": "Supplied resume, public project README, and GitHub contribution activity.",
     "art": "graph",
-    "selectionReason": "Distinctive symbolic-AI experience beyond conventional application projects.",
-    "featured": true,
-    "order": 4
+    "selectionReason": "Retained as collaborative symbolic-AI career evidence in the complete catalog and professional experience. Ruleloom adds a directly inspectable, independently implemented reasoning demo to the four-project shortlist.",
+    "featured": false,
+    "order": 5
   },
   {
     "id": "model-lens",
@@ -131,8 +131,8 @@
     "evidence": "Public project source and automated tests.",
     "art": "evaluation",
     "featured": false,
-    "selectionReason": "Retained in the full catalog and AI resume for evaluation-engine depth. Tracefind adds a stronger deployed Python inference service to the featured shortlist.",
-    "order": 5
+    "selectionReason": "Retained in the complete catalog for model-evaluation work. Ruleloom now complements Tracefind more directly in the AI resume with original symbolic inference and proof inspection.",
+    "order": 6
   },
   {
     "id": "issue-atlas",
@@ -219,7 +219,7 @@
     "art": "recall",
     "featured": false,
     "selectionReason": "Adds Telegram/event-processing breadth to the full catalog. The current four featured projects remain complementary and more directly relevant to the three resume targets.",
-    "order": 9
+    "order": 10
   },
   {
     "id": "tracefind",
@@ -247,7 +247,7 @@
     "evidence": "Public source, 20 automated tests, successful Linux Docker verification under 512 MB, real pinned-model hosted HTTP checks and live browser semantic/source-inspection verification.",
     "art": "tracefind",
     "featured": true,
-    "selectionReason": "A deployed Python AI service with original retrieval math, local CPU inference and source provenance; replaces Model Lens in the featured shortlist while Model Lens remains useful for the AI resume.",
+    "selectionReason": "A verified deployed Python retrieval service with original ranking math, local CPU embeddings and exact source provenance; complements Ruleloom’s symbolic inference in the AI resume.",
     "order": 2
   },
   {
@@ -276,7 +276,36 @@
     "evidence": "Public source, 13 domain tests, six real IndexedDB integration checks and browser inventory/backup/offline verification. Measured 762 px and 1280 px layouts had no horizontal overflow; the requested phone-size override was unavailable.",
     "art": "ledger",
     "featured": false,
-    "selectionReason": "Adds browser storage, offline behavior and inventory-invariant breadth to the complete catalog. The featured shortlist retains the complementary deployed backend, AI workflow, retrieval and collaborative symbolic-AI projects; the current resume selections remain stronger for their target roles.",
-    "order": 10
+    "selectionReason": "Adds offline storage and inventory-invariant breadth to the catalog. The four featured projects prioritize a deployed backend, practical AI workflow, retrieval and inspectable symbolic reasoning.",
+    "order": 11
+  },
+  {
+    "id": "ruleloom",
+    "title": "Ruleloom",
+    "category": "ai",
+    "label": "Symbolic reasoning + proof inspection",
+    "subtitle": "See why it follows.",
+    "description": "A symbolic reasoning workbench with an original positive-rule parser and fixed-point engine. Derive consequences, inspect the supporting rules and premises, and distinguish completed inference from bounded partial results.",
+    "stack": [
+      "JavaScript",
+      "Rule inference",
+      "Proof DAGs",
+      "Web Workers"
+    ],
+    "repo": "https://github.com/Basliel-Amsalu/ruleloom",
+    "demo": "https://basliel-amsalu.github.io/ruleloom/",
+    "statusLabel": "Live symbolic reasoning lab",
+    "scope": "Built the bounded source parser, round-synchronous rule engine, first-proof provenance model, Worker execution and interactive proof canvas. This is a compact positive, function-free string-symbol language; it is not a complete Datalog implementation or a general AGI system.",
+    "details": [
+      "Parse ground facts and positive rules with source locations, arity consistency, repeated-variable equality and safe head-variable grounding. Never execute source as JavaScript.",
+      "Join predicate relations and stage each inference round separately. Deduplicate tuples, retain the first deterministic proof, and keep premise references in earlier rounds so recursive rules still produce acyclic explanations.",
+      "Run in a dedicated Worker with fact, round and candidate budgets. Mark limit-stopped output incomplete, discard unfinished rounds, and disable report export after source edits until rerun.",
+      "18 Node tests include independent graph-search and proof-instantiation checks. Four real Worker checks and browser tests verified navigation, round filtering, stale/error states, saved-source reload, report download, budget exits, and 390/1440-pixel layouts."
+    ],
+    "evidence": "Public source; 18 parser/inference tests; four actual-browser Worker checks; independent reachability and proof-soundness checks; verified phone/desktop views, actual JSON export and 125-fact proof inspection with bounded rendering.",
+    "art": "proof",
+    "featured": true,
+    "selectionReason": "An independently implemented, deployed symbolic reasoning tool with original language validation, inference/provenance decisions and an inspectable demo. Complements the AI workflow, Python retrieval service and full-stack backend in the four-project shortlist.",
+    "order": 4
   }
 ]
