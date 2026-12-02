@@ -149,7 +149,7 @@ variants = {
         'title': 'Full-Stack Developer',
         'specialty': 'INTERFACES / SYSTEMS',
         'summary': 'Full-stack developer building connected web experiences with Laravel, React, and TypeScript. Experience in ERP workflows, multitenancy, access controls, and frontend/backend integration, with additional AI engineering experience.',
-        'projects': ['issue-atlas', 'qurve'],
+        'projects': ['slotwell', 'qurve'],
         'toolkit': [('Frontend', 'React, TypeScript, Next.js, Remix, Tailwind CSS, Redux Toolkit'), ('Backend', 'Laravel, Inertia, Express.js, Nest.js, Django'), ('Data & workflow', 'MySQL, MongoDB, Neo4j, Git')],
     },
     'AI-Engineer': {

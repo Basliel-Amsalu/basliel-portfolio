@@ -140,6 +140,13 @@
       "stack": "JavaScript / Symbolic rules / Proof graphs / Web Workers",
       "description": "Built a positive-rule inference engine with grounded-variable validation, bounded fixed-point evaluation, and traceable proofs. Verified recursive closure against an independent graph oracle.",
       "url": "https://github.com/Basliel-Amsalu/ruleloom"
+    },
+    {
+      "id": "slotwell",
+      "name": "Slotwell",
+      "stack": "React / TypeScript / Cloudflare Workers / D1",
+      "description": "Built a room-booking workspace with atomic slot reservations, idempotent requests, version-safe cancellation, and revocable guest access. Verified concurrent conflicts and workspace isolation.",
+      "url": "https://github.com/Basliel-Amsalu/slotwell"
     }
   ]
 }
