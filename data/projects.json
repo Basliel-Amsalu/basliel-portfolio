@@ -336,5 +336,34 @@
     "featured": true,
     "selectionReason": "A verified React/TypeScript product with original transactional slot ownership, request replay and revocable guest-permission behavior. Replaces the simpler Issue Atlas demo while complementing the AI workflow, Python retrieval service and symbolic reasoning tool.",
     "order": 3
+  },
+  {
+    "id": "coworking-platform",
+    "title": "Coworking Platform",
+    "category": "fullstack",
+    "label": "Laravel booking platform",
+    "subtitle": "Room for good work, from discovery to studio management.",
+    "description": "A deployed Laravel coworking platform with member accounts, desk and meeting-room reservations, server-calculated ETB pricing, and management tools for assigned studios.",
+    "stack": [
+      "Laravel",
+      "PostgreSQL",
+      "Sanctum",
+      "Docker"
+    ],
+    "repo": "https://github.com/LatentLabs1943/coworking-platform",
+    "demo": "https://latentlabs-coworking.onrender.com/",
+    "statusLabel": "Live Laravel booking demo",
+    "scope": "Completed an early LatentLabs Laravel project with a distinct responsive interface, scoped member/manager/admin workflows, transactional reservations and free Render/Neon hosting. The spaces and prices are clearly labeled fictional; online payments are not collected. Free hosting may require a cold start.",
+    "details": [
+      "Discover desks and meeting rooms by neighborhood, resource type and capacity. Inspect amenities, equipment, split opening windows and dated availability before receiving an authoritative quote.",
+      "Prevent concurrent overlaps with transactional resource locking; make repeated submissions idempotent and retain cancellation history while releasing time. Present EAT times while persisting UTC timestamps and calculate money in integer cents.",
+      "Use cookie sessions and CSRF protection with server-enforced member ownership and assigned-manager permissions. Administrators manage space assignments and the shared facilities catalog.",
+      "32 application tests pass on SQLite and PostgreSQL. Independent writer races, deployed HTTP permission checks and a same-version redeploy verify conflicts, isolation and persistent sessions/reservations."
+    ],
+    "evidence": "Public implementation branch and PR #1; passing application, PostgreSQL, concurrency, dependency-audit and running-Docker HTTP checks; measured browser layouts; verified live deployment.",
+    "art": "coworking",
+    "featured": false,
+    "selectionReason": "Adds Laravel account-based reservations and scoped studio operations to the complete catalog. The selected four retain complementary independent product, AI workflow, retrieval and symbolic-reasoning examples.",
+    "order": 5
   }
 ]
