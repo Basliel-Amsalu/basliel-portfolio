@@ -133,6 +133,13 @@
       "stack": "React / Express.js / MongoDB / Redux Toolkit",
       "description": "Built an e-commerce web application with a React storefront, an Express backend, MongoDB, and Redux Toolkit / RTK client state.",
       "url": "https://github.com/Basliel-Amsalu/Proshop-ecommerce"
+    },
+    {
+      "id": "ruleloom",
+      "name": "Ruleloom",
+      "stack": "JavaScript / Symbolic rules / Proof graphs / Web Workers",
+      "description": "Built a positive-rule inference engine with grounded-variable validation, bounded fixed-point evaluation, and traceable proofs. Verified recursive closure against an independent graph oracle.",
+      "url": "https://github.com/Basliel-Amsalu/ruleloom"
     }
   ]
 }

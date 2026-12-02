@@ -155,9 +155,9 @@ variants = {
     'AI-Engineer': {
         'title': 'AI Engineer',
         'specialty': 'SYMBOLIC AI / APPLIED ML',
-        'summary': 'AI engineer working on pattern mining within an AGI system at iCog Labs. Builds practical tools for document retrieval and model evaluation, supported by a software engineering background in full-stack applications.',
-        'projects': ['tracefind', 'model-lens'],
-        'toolkit': [('AI foundations', 'Machine learning, deep learning, pattern mining, data science'), ('Applied systems', 'RAG, document retrieval, embeddings, ChromaDB'), ('Engineering', 'Python, React, Laravel, MongoDB, Neo4j, Git')],
+        'summary': 'AI engineer working on pattern mining within an AGI system at iCog Labs. Builds inspectable retrieval and symbolic reasoning tools, supported by full-stack software engineering experience.',
+        'projects': ['tracefind', 'ruleloom'],
+        'toolkit': [('AI foundations', 'Machine learning, deep learning, pattern mining, data science'), ('Applied systems', 'Rule inference, retrieval, embeddings, RAG'), ('Engineering', 'Python, React, Laravel, MongoDB, Neo4j, Git')],
     },
 }
 projects = {p['id']: p for p in data['resumeProjects']}
