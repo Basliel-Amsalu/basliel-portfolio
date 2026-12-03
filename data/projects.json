@@ -360,8 +360,8 @@
       "Discover desks and meeting rooms by neighborhood, type and capacity. Browse a seven-day availability overview, inspect opening windows and facilities, and receive authoritative ETB quotes for hourly reservations or optional day/month desk passes.",
       "Prevent overlapping bookings and scheduled maintenance with shared transactional resource locks. Preserve idempotent retries, cancellation history, stored pass prices and calendar-month boundaries. Present EAT times while persisting UTC timestamps.",
       "Use cookie sessions and CSRF protection with member ownership and assigned-manager permissions. Administrators manage space assignments, shared facilities and password-confirmed account roles; self-demotion and unsafe manager removal are blocked.",
-      "45 application tests pass on SQLite and PostgreSQL, with 14 React interaction tests. Independent booking/booking and booking/maintenance writer races and Docker HTTP checks verify conflicts, isolation and sessions; measured browser layouts cover phone and desktop.",
-      "Prepared Brevo HTTPS password recovery and labeled booking emails with a transactional outbox, provider-acceptance status and explicit retries. Live email remains disabled until the owner configures a verified sender and private API key; no paid background worker is required."
+      "47 application tests pass on SQLite and PostgreSQL, with 14 React interaction tests. Independent booking/booking and booking/maintenance writer races and Docker HTTP checks verify conflicts, isolation and sessions; measured browser layouts cover phone and desktop.",
+      "Enabled Brevo HTTPS password recovery and labeled booking emails with a verified sender, a transactional outbox, provider-acceptance status and explicit retries. A hosted password-reset email was confirmed delivered; no paid background worker is required."
     ],
     "evidence": "Public operations PR #3 and merged React migration PR #2; passing TypeScript/Vite, React interaction, SQLite/PostgreSQL, concurrency, dependency-audit and running-Docker checks; verified deployment and measured browser interfaces.",
     "art": "coworking",

@@ -68,7 +68,7 @@ $('#project-search').addEventListener('input',renderProjects);
 $('#year').textContent=new Date().getFullYear();
 async function load(){
   try{
-    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=16'),fetch('data/projects.json?v=19')]);
+    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=16'),fetch('data/projects.json?v=20')]);
     if(!profileResponse.ok||!projectResponse.ok)throw Error('Content unavailable');
     const profile=await profileResponse.json();projects=await projectResponse.json();
     if(catalogMode){renderProjects();return;}
