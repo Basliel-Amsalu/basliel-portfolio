@@ -343,7 +343,7 @@
     "category": "fullstack",
     "label": "React + Laravel booking platform",
     "subtitle": "Room for good work, from discovery to studio management.",
-    "description": "A React, TypeScript and Tailwind coworking interface backed by Laravel, with member accounts, desk and meeting-room reservations, authoritative ETB quotes, and scoped studio management.",
+    "description": "A React, TypeScript and Tailwind coworking app with hourly, day and month desk reservations, weekly availability, scheduled maintenance, and scoped studio and administrator tools.",
     "stack": [
       "React",
       "TypeScript",
@@ -357,12 +357,13 @@
     "statusLabel": "Live React + Laravel booking demo",
     "scope": "Completed an early LatentLabs Laravel project, then migrated its full interface to React and TypeScript with Tailwind while preserving its violet/lime design. Includes scoped member/manager/admin workflows, transactional reservations and free Render/Neon hosting. Spaces and prices are fictional; no online payments are collected. Free hosting may require a cold start.",
     "details": [
-      "Discover desks and meeting rooms by neighborhood, resource type and capacity. Inspect amenities, equipment, split opening windows and dated availability before receiving an authoritative quote.",
-      "Prevent concurrent overlaps with transactional resource locking; make repeated submissions idempotent and retain cancellation history while releasing time. Present EAT times while persisting UTC timestamps and calculate money in integer cents.",
-      "Use cookie sessions and CSRF protection with server-enforced member ownership and assigned-manager permissions. Administrators manage space assignments and the shared facilities catalog.",
-      "34 application tests pass on SQLite and PostgreSQL, with eight React interaction tests covering complete member journeys, stale responses, idempotent retries and studio changes. Independent writer races and Docker HTTP checks verify conflicts, isolation and sessions; browser checks cover booking/cancellation and measured phone/desktop layouts."
+      "Discover desks and meeting rooms by neighborhood, type and capacity. Browse a seven-day availability overview, inspect opening windows and facilities, and receive authoritative ETB quotes for hourly reservations or optional day/month desk passes.",
+      "Prevent overlapping bookings and scheduled maintenance with shared transactional resource locks. Preserve idempotent retries, cancellation history, stored pass prices and calendar-month boundaries. Present EAT times while persisting UTC timestamps.",
+      "Use cookie sessions and CSRF protection with member ownership and assigned-manager permissions. Administrators manage space assignments, shared facilities and password-confirmed account roles; self-demotion and unsafe manager removal are blocked.",
+      "45 application tests pass on SQLite and PostgreSQL, with 14 React interaction tests. Independent booking/booking and booking/maintenance writer races and Docker HTTP checks verify conflicts, isolation and sessions; measured browser layouts cover phone and desktop.",
+      "Prepared Brevo HTTPS password recovery and labeled booking emails with a transactional outbox, provider-acceptance status and explicit retries. Live email remains disabled until the owner configures a verified sender and private API key; no paid background worker is required."
     ],
-    "evidence": "Public implementation and React migration PR #2; passing TypeScript/Vite, React interaction, application, PostgreSQL, concurrency, dependency-audit and running-Docker HTTP checks; measured browser layouts and member booking/cancellation verification.",
+    "evidence": "Public operations PR #3 and merged React migration PR #2; passing TypeScript/Vite, React interaction, SQLite/PostgreSQL, concurrency, dependency-audit and running-Docker checks; verified deployment and measured browser interfaces.",
     "art": "coworking",
     "featured": false,
     "selectionReason": "Adds Laravel account-based reservations and scoped studio operations to the complete catalog. The selected four retain complementary independent product, AI workflow, retrieval and symbolic-reasoning examples.",
