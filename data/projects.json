@@ -343,7 +343,7 @@
     "category": "fullstack",
     "label": "React + Laravel booking platform",
     "subtitle": "Room for good work, from discovery to studio management.",
-    "description": "A React, TypeScript and Tailwind coworking app with hourly, day and month desk reservations, weekly availability, scheduled maintenance, and scoped studio and administrator tools.",
+    "description": "A React, TypeScript and Tailwind coworking app with a public landing page, calendar-led reservations, personal calendar exports, scheduled maintenance and a dedicated administrator workspace.",
     "stack": [
       "React",
       "TypeScript",
@@ -357,13 +357,14 @@
     "statusLabel": "Live React + Laravel booking demo",
     "scope": "Completed an early LatentLabs Laravel project, then migrated its full interface to React and TypeScript with Tailwind while preserving its violet/lime design. Includes scoped member/manager/admin workflows, transactional reservations and free Render/Neon hosting. Spaces and prices are fictional; no online payments are collected. Free hosting may require a cold start.",
     "details": [
-      "Discover desks and meeting rooms by neighborhood, type and capacity. Browse a seven-day availability overview, inspect opening windows and facilities, and receive authoritative ETB quotes for hourly reservations or optional day/month desk passes.",
+      "Enter through a public landing page, discover desks and meeting rooms, and choose starts in a seven-day availability calendar. Full-duration server quotes cover hourly reservations and optional day/month desk passes.",
       "Prevent overlapping bookings and scheduled maintenance with shared transactional resource locks. Preserve idempotent retries, cancellation history, stored pass prices and calendar-month boundaries. Present EAT times while persisting UTC timestamps.",
-      "Use cookie sessions and CSRF protection with member ownership and assigned-manager permissions. Administrators manage space assignments, shared facilities and password-confirmed account roles; self-demotion and unsafe manager removal are blocked.",
-      "47 application tests pass on SQLite and PostgreSQL, with 14 React interaction tests. Independent booking/booking and booking/maintenance writer races and Docker HTTP checks verify conflicts, isolation and sessions; measured browser layouts cover phone and desktop.",
-      "Enabled Brevo HTTPS password recovery and labeled booking emails with a verified sender, a transactional outbox, provider-acceptance status and explicit retries. A hosted password-reset email was confirmed delivered; no paid background worker is required."
+      "Use cookie sessions and CSRF protection with member ownership and assigned-manager permissions. A dedicated administrator workspace separates space operations, password-confirmed account roles and email delivery; self-demotion and unsafe manager removal are blocked.",
+      "47 application tests pass on SQLite and PostgreSQL, with 21 React tests. Independent booking/booking and booking/maintenance writer races and Docker HTTP checks verify conflicts, isolation and sessions; measured browser layouts cover phone and desktop.",
+      "Enabled Brevo HTTPS password recovery and labeled booking emails with a verified sender, a transactional outbox, provider-acceptance status and explicit retries. A hosted password-reset email was confirmed delivered; no paid background worker is required.",
+      "Add confirmed reservations to Google Calendar or Outlook, or download an iCalendar file for Apple Calendar. EAT times convert explicitly to UTC; private notes are omitted. Calendar copies do not automatically sync changes or cancellations."
     ],
-    "evidence": "Public operations PR #3 and merged React migration PR #2; passing TypeScript/Vite, React interaction, SQLite/PostgreSQL, concurrency, dependency-audit and running-Docker checks; verified deployment and measured browser interfaces.",
+    "evidence": "Calendar/dashboard PR #4 and merged operations/React PRs #3/#2; passing TypeScript/Vite, React, SQLite/PostgreSQL, concurrency, dependency-audit and running-Docker checks; verified deployment and measured browser interfaces.",
     "art": "coworking",
     "featured": false,
     "selectionReason": "Adds Laravel account-based reservations and scoped studio operations to the complete catalog. The selected four retain complementary independent product, AI workflow, retrieval and symbolic-reasoning examples.",
