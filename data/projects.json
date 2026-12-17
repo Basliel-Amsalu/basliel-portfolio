@@ -160,7 +160,7 @@
     "evidence": "Public source, ten SQLite-backed integration tests, hosted API checks, and live browser verification.",
     "art": "issues",
     "featured": false,
-    "selectionReason": "Retained as a verified API/database project in the complete catalog. Slotwell adds a stronger React/TypeScript product demo with original slot-locking, idempotent booking and revocable guest-access decisions to the featured shortlist and full-stack resume.",
+    "selectionReason": "Retained in the complete catalog for a compact, verified API/database workspace. Coworking now provides the broader featured full-stack example with account permissions, operations, billing and reviewed AI.",
     "order": 5
   },
   {
@@ -333,29 +333,29 @@
     ],
     "evidence": "Public source, passing Linux test/typecheck/build/Worker-packaging CI, 18 API tests, hosted concurrent overlap and guest-revocation checks, and real browser scheduling/persistence/mobile verification.",
     "art": "booking",
-    "featured": true,
-    "selectionReason": "A verified React/TypeScript product with original transactional slot ownership, request replay and revocable guest-permission behavior. Replaces the simpler Issue Atlas demo while complementing the AI workflow, Python retrieval service and symbolic reasoning tool.",
-    "order": 3
+    "featured": false,
+    "selectionReason": "Retained in the complete catalog for Cloudflare edge deployment, atomic slots and revocable guest capabilities. Coworking now fills the featured full-stack slot with broader verified account permissions, operations, billing and reviewed AI workflows.",
+    "order": 5
   },
   {
     "id": "coworking-platform",
     "title": "Coworking Platform",
-    "category": "fullstack",
-    "label": "React + Laravel booking platform",
+    "category": "hybrid",
+    "label": "Full-stack + AI workflows",
     "subtitle": "Room for good work, from discovery to studio management.",
-    "description": "A React and Laravel coworking platform connecting calendar-led reservations, live availability, administrator operations and scoped software subscriptions.",
+    "description": "A React and Laravel coworking platform connecting calendar-led reservations, live availability, studio operations, sandbox billing and AI help tied to published evidence.",
     "stack": [
       "React",
       "TypeScript",
-      "Tailwind CSS",
       "Laravel",
       "PostgreSQL",
-      "Docker"
+      "Reverb",
+      "Gemini"
     ],
     "repo": "https://github.com/LatentLabs1943/coworking-platform",
     "demo": "https://latentlabs-coworking.onrender.com/",
     "statusLabel": "Live React + Laravel booking demo",
-    "scope": "Completed an early LatentLabs Laravel project, then migrated its full interface to React and TypeScript with Tailwind while preserving its violet/lime design. Includes scoped member/manager/admin workflows, transactional reservations and free Render/Neon hosting. Spaces and prices are fictional. Polar sandbox payment, subscription access and the owned customer portal are verified. Local receipt settings are configured without a live receipt lookup or real transfer. Free hosting may require a cold start.",
+    "scope": "Extended an early LatentLabs Laravel project, then migrated its full interface to React and TypeScript with Tailwind while preserving its violet/lime design. Includes scoped member/manager/admin workflows, transactional reservations and free Render/Neon hosting. Spaces and prices are fictional. Polar sandbox payment, subscription access and the owned customer portal are verified. Local receipt settings are configured without a live receipt lookup or real transfer. Free hosting may require a cold start. Two live Gemini requests verified source selection and an unpublished draft; this is an illustrative integration check, not a relevance or accuracy benchmark.",
     "details": [
       "Enter through a public landing page, discover desks and meeting rooms, and choose starts in a seven-day availability calendar. Full-duration server quotes cover hourly reservations and optional day/month desk passes.",
       "Prevent overlapping bookings and scheduled maintenance with shared transactional resource locks. Preserve idempotent retries, cancellation history, stored pass prices and calendar-month boundaries. Present EAT times while persisting UTC timestamps.",
@@ -366,12 +366,12 @@
       "Self-host Laravel Reverb and Echo on the existing Free service, with private channel authorization, identifier-only events, commit-safe publication and refreshed booking quotes. Two authenticated live WebSocket clients received the same server update; reconnect, manual and return-to-tab refresh repair missed signals.",
       "Verify Local Telebirr references through a server-owned ledger, matching amount and receiver and preventing receipt reuse. Studio Plus adds manual monthly renewal, assigned-space summaries and private CSV export; expiration preserves basic operations and reservation history.",
       "Connect Polar sandbox USD subscriptions with server-owned pricing, signed webhooks, invoice-backed access, renewal/refund reconciliation and an owned customer portal. A completed test checkout and actual paid callback unlocked one subscription and its reports; the portal displayed the paid plan. Renewal, cancellation and refunds remain fixture-tested; direct rental checkout stays gated on eligibility confirmation.",
-      "Add a source-card space guide and operator listing drafts with explicit consent, original published evidence, review before copying and shared Free limits. The disconnected reference is live; model selection and drafting passed isolated fixtures and browser checks. Dedicated Gemini setup and actual inference verification remain pending; no AI output can change bookings or publish a listing."
+      "Provide a consent-based Gemini guide that returns original published source cards and operator drafts that require review before copying. Two actual model requests verified calendar-policy selection and an evidence-linked listing draft while the stored listing stayed unchanged. Shared Free limits are reserved transactionally; AI cannot change bookings, confirm payments or publish a listing."
     ],
-    "evidence": "PRs #4–10 cover calendar, Reverb, Local receipts, software billing and the consent-based AI guide. Exact-source CI passes 137 backend tests/639 assertions, 41 React tests, concurrency checks, audits and the running Docker image under 512 MB, including encrypted-file exclusion probes. Sandbox payment/access/portal are verified. Hosted guide references and disabled generation passed while preserving billing, email and Reverb; no external AI inference is claimed yet. No real money moved. Free hosting sleeps and restarts; these checks are not a capacity benchmark.",
+    "evidence": "PRs #4–10 cover calendar, Reverb, Local receipts, software billing and the consent-based AI guide. Exact-source CI passes 137 backend tests/639 assertions, 41 React tests, concurrency checks, audits and the running Docker image under 512 MB, including encrypted-file exclusion probes. Sandbox payment/access/portal are verified. Hosted guide selection and a review-required draft passed against the configured Gemini Free model. Quota decreased exactly twice; the listing and paid subscription stayed intact. These two examples do not establish answer relevance or draft factuality in general. No real money moved. Free hosting sleeps and restarts; these checks are not a capacity benchmark.",
     "art": "coworking",
-    "featured": false,
-    "selectionReason": "Adds Laravel account-based reservations and scoped studio operations to the complete catalog. The selected four retain complementary independent product, AI workflow, retrieval and symbolic-reasoning examples.",
-    "order": 5
+    "featured": true,
+    "selectionReason": "Selected for verified PostgreSQL transactions, scoped operations, self-hosted real-time updates, sandbox software billing and reviewed AI workflows. Extends an existing LatentLabs project and complements Afterword, Tracefind and Ruleloom.",
+    "order": 3
   }
 ]
