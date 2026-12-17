@@ -142,14 +142,14 @@ variants = {
         'title': 'AI Engineer & Full-Stack Developer',
         'specialty': 'INTELLIGENCE / APPLICATIONS',
         'summary': 'AI engineer and full-stack developer working across symbolic intelligence and web applications. Contributed to AGI pattern mining at iCog Labs and built Laravel/React ERP software at Recite Labs.',
-        'projects': ['afterword', 'tracefind'],
+        'projects': ['coworking-platform', 'tracefind'],
         'toolkit': [('Applications', 'React, TypeScript, Laravel, Inertia, Express.js'), ('AI & data', 'Machine learning, RAG, pattern mining, data science'), ('Data & workflow', 'MySQL, MongoDB, Neo4j, Git')],
     },
     'Full-Stack': {
         'title': 'Full-Stack Developer',
         'specialty': 'INTERFACES / SYSTEMS',
         'summary': 'Full-stack developer building connected web experiences with Laravel, React, and TypeScript. Experience in ERP workflows, multitenancy, access controls, and frontend/backend integration, with additional AI engineering experience.',
-        'projects': ['slotwell', 'qurve'],
+        'projects': ['coworking-platform', 'qurve'],
         'toolkit': [('Frontend', 'React, TypeScript, Next.js, Remix, Tailwind CSS, Redux Toolkit'), ('Backend', 'Laravel, Inertia, Express.js, Nest.js, Django'), ('Data & workflow', 'MySQL, MongoDB, Neo4j, Git')],
     },
     'AI-Engineer': {

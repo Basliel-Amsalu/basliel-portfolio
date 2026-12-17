@@ -147,6 +147,13 @@
       "stack": "React / TypeScript / Cloudflare Workers / D1",
       "description": "Built a room-booking workspace with atomic slot reservations, idempotent requests, version-safe cancellation, and revocable guest access. Verified concurrent conflicts and workspace isolation.",
       "url": "https://github.com/Basliel-Amsalu/slotwell"
+    },
+    {
+      "id": "coworking-platform",
+      "name": "Coworking Platform",
+      "stack": "Laravel / React / TypeScript / PostgreSQL / Gemini",
+      "description": "Extended a coworking platform with transactional bookings, scoped operations and Reverb. Verified Polar sandbox billing and a Gemini guide with published evidence; listing drafts require review.",
+      "url": "https://github.com/LatentLabs1943/coworking-platform"
     }
   ]
 }
