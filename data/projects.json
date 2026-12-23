@@ -375,5 +375,28 @@
     "featured": true,
     "selectionReason": "Selected for verified PostgreSQL transactions, scoped operations, self-hosted real-time updates, sandbox software billing and reviewed AI workflows. Extends an existing LatentLabs project and complements Afterword, Tracefind and Ruleloom.",
     "order": 3
+  },
+  {
+    "id": "fieldframe",
+    "title": "Fieldframe",
+    "category": "fullstack",
+    "label": "Full-stack SaaS prototype",
+    "subtitle": "A form studio with room to ask better questions.",
+    "description": "A React and TypeScript form builder with conditional questions, immutable published versions, public response collection, and revision-aware CSV exports.",
+    "stack": ["React", "TypeScript", "Cloudflare Workers", "D1 / SQLite"],
+    "repo": "https://github.com/Basliel-Amsalu/fieldframe",
+    "demo": "https://fieldframe.issue-atlas.workers.dev/",
+    "scope": "Built and deployed the branded React studio, Worker API, D1 schema, public forms, and private response review. This is a seven-day browser-bound demo workspace without accounts, recovery, or billing; forms close when their workspace expires.",
+    "details": [
+      "Compose short, long, and choice questions with required fields and conditional visibility based on an earlier choice; preview drafts before publishing.",
+      "Publish an immutable form snapshot. Later draft edits do not change a live form until republished; unpublish, archive, and restore have explicit owner controls.",
+      "Validate public submissions against the published revision and visible question set. Idempotency keys prevent duplicate retries; per-form and workspace quotas bound collection.",
+      "Review responses by form revision and export CSV with spreadsheet-formula escaping. Opaque HttpOnly cookies scope the owner workspace, and mutations check same-origin requests."
+    ],
+    "evidence": "Public source and passing GitHub CI: five SQLite-backed Worker API integration tests, TypeScript/Vite build, and Wrangler packaging. Local browser checks covered building, publishing, conditional questions, submission, response review, and 390-pixel layouts. Hosted landing and asset responses returned 200; unknown public forms returned the expected 404. No production submission was made.",
+    "art": "fieldframe",
+    "selectionReason": "Adds a distinct form-publishing and response-collection SaaS workflow to the complete catalog. Coworking remains the broader featured full-stack example; Fieldframe is a focused browser-bound prototype.",
+    "featured": false,
+    "order": 5
   }
 ]
