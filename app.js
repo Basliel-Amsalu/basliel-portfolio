@@ -4,6 +4,7 @@ const views = {
   ai: {intro: 'I’m Basliel, an AI engineer exploring pattern mining, symbolic intelligence, and practical machine learning applications.', resume: 'AI-Engineer', filter: 'ai'}
 };
 const art = {
+  fieldframe: '<div class="fieldframe-study"><div class="fieldframe-mast"><strong>fieldframe<span>✳</span></strong><small>FORM STUDIO / ISSUE 01</small></div><div class="fieldframe-paper"><small>YOUR FORM IS READY TO SHARE</small><h4>Tell us what<br>you think<span>.</span></h4><div class="fieldframe-question"><b>01</b><span>What should we make better?</span></div><div class="fieldframe-answer">Write your answer here...</div><div class="fieldframe-choices"><span>PRODUCT</span><span>EXPERIENCE</span><span>OTHER</span></div></div><div class="fieldframe-foot"><span>ASK WITH INTENTION</span><span>↗</span></div></div>',
   coworking: '<div class="coworking-study"><div><b>co.</b><span>COWORKING</span></div><strong>Find your<br>working <em>rhythm.</em></strong><svg viewBox="0 0 190 130"><path d="M5 5h180v120H5Z" fill="#faf9ff" stroke="#242033" stroke-width="3"/><path d="M110 5v52h75M5 85h70v40" fill="none" stroke="#242033" stroke-width="3"/><rect x="25" y="25" width="60" height="22" rx="3" fill="#a592d8" stroke="#242033" stroke-width="2"/><rect x="25" y="55" width="60" height="20" rx="3" fill="#a592d8" stroke="#242033" stroke-width="2"/><rect x="128" y="19" width="40" height="25" rx="12" fill="#d9e674" stroke="#242033" stroke-width="2"/><rect x="102" y="87" width="60" height="20" rx="3" fill="#a592d8" stroke="#242033" stroke-width="2"/><circle cx="37" cy="106" r="9" fill="#d9e674" stroke="#242033" stroke-width="2"/></svg><p>DESKS · MEETING ROOMS · YOUR WORKDAY</p></div>',
 
   booking: '<div class="slot-study"><div class="slot-wordmark">slotwell<span>GOOD SPACE. A SHARED PLAN.</span></div><div class="slot-date"><strong>Thursday, 3 December.</strong><span>EAT / UTC+3</span></div><div class="slot-week"><span>WED<b>2</b></span><span class="chosen">THU<b>3</b></span><span>FRI<b>4</b></span><span>SAT<b>5</b></span><span>SUN<b>6</b></span></div><div class="slot-mini-board"><div><b>Cedar studio</b><span class="slot-event">Design catch-up<small>09:00–10:00</small></span></div><div><b>Workshop</b><span class="slot-event second">Makers session<small>11:00–12:00</small></span></div></div></div>',
@@ -68,7 +69,7 @@ $('#project-search').addEventListener('input',renderProjects);
 $('#year').textContent=new Date().getFullYear();
 async function load(){
   try{
-    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=17'),fetch('data/projects.json?v=31')]);
+    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=17'),fetch('data/projects.json?v=32')]);
     if(!profileResponse.ok||!projectResponse.ok)throw Error('Content unavailable');
     const profile=await profileResponse.json();projects=await projectResponse.json();
     if(catalogMode){renderProjects();return;}
