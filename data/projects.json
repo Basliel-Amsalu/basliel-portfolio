@@ -398,5 +398,28 @@
     "selectionReason": "Adds a distinct form-publishing and response-collection SaaS workflow to the complete catalog. Coworking remains the broader featured full-stack example; Fieldframe is a focused browser-bound prototype.",
     "featured": false,
     "order": 5
+  },
+  {
+    "id": "driftline",
+    "title": "Driftline",
+    "category": "ai",
+    "label": "AI engineering / data monitoring",
+    "subtitle": "See what shifted between two data snapshots.",
+    "description": "A browser-only data drift workbench that compares numeric and categorical CSV features, visualizes distribution changes, and exports an inspectable aggregate report.",
+    "stack": ["React", "TypeScript", "KS / PSI", "TV / JSD"],
+    "repo": "https://github.com/Basliel-Amsalu/driftline",
+    "demo": "https://basliel-amsalu.github.io/driftline/",
+    "scope": "Built the CSV parser, descriptive drift calculations, responsive comparison interface and static deployment. The sample data is synthetic; imported files remain in the browser. No model is trained and the guide thresholds are not statistical significance tests.",
+    "details": [
+      "Compare matching baseline and current CSV snapshots. Detect numeric features with enough distinct values, and treat binary or low-cardinality labels as categories.",
+      "Compute empirical two-sample KS D and smoothed reference-bin PSI for numeric features; total variation and base-two Jensen–Shannon divergence for categories. Missing rates are measured separately.",
+      "Inspect baseline/current distribution bars, filter flagged features and export a JSON report containing aggregate counts and metrics, without source rows.",
+      "Run entirely in the browser with bounded CSV input, explicit heuristic thresholds, a deterministic sample and a separate method/limits explanation."
+    ],
+    "evidence": "Public source; eight metric/parser tests and strict TypeScript/Vite build passed in the exact-source GitHub Actions deployment. Local Chromium verified feature selection, flagged filtering, malformed and valid CSV imports, report and sample downloads, and 390-pixel workspace/method layouts without horizontal overflow. Hosted HTML, CSS, JavaScript and icon matched the tested build byte-for-byte.",
+    "art": "driftline",
+    "selectionReason": "Adds transparent data-monitoring breadth to the complete catalog. The featured AI selection remains Tracefind and Ruleloom for deeper retrieval and symbolic reasoning demonstrations; Model Lens already covers a related evaluation workflow.",
+    "featured": false,
+    "order": 6
   }
 ]
