@@ -2,27 +2,27 @@
   {
     "id": "qurve",
     "title": "Qurve",
-    "category": "hybrid",
-    "label": "Full-stack + AI",
-    "subtitle": "AI-assisted menu digitization, connected to live restaurant operations.",
-    "description": "A collaborative restaurant platform that turns menu photos into a digital catalog and connects QR ordering with real-time kitchen workflows.",
+    "category": "fullstack",
+    "label": "Full-stack development",
+    "subtitle": "A restaurant workflow from owner setup to table orders.",
+    "description": "A deployed Laravel and React restaurant ordering prototype with owner onboarding, table QR menus, a staff queue, and tracked guest orders.",
     "stack": [
       "Laravel",
       "React",
       "TypeScript",
-      "Gemini Vision"
+      "PostgreSQL"
     ],
     "repo": "https://github.com/LatentLabs1943/Qurve",
-    "demo": null,
-    "scope": "Contributed to a collaborative restaurant software project. The linked team repository documents the full platform and local setup.",
+    "demo": "https://latentlabs-qurve-api.onrender.com/",
+    "scope": "Extended a collaborative restaurant platform with tenant boundaries, safer ordering and authentication, a public landing page, and owner onboarding. See the merged pull requests in the team repository.",
     "details": [
-      "Connects a Laravel API with a React and TypeScript interface for customer ordering and restaurant operations.",
-      "Uses a vision-model integration to extract menu content from images into structured data.",
-      "The team repository documents authentication, live order updates, and local setup. External integrations require their own accounts."
+      "Owners can register, set up a restaurant, manage menu items and tables, and generate table QR links.",
+      "Guests place table-scoped orders; staff track preparation and delivery while guest and staff views poll for updates.",
+      "The free demo supports staff-confirmed cash settlement. Online checkout, hosted WebSockets, and AI menu extraction are not enabled."
     ],
-    "evidence": "Public repository README and GitHub contribution activity.",
+    "evidence": "Merged Qurve pull requests #1–#5, passing CI, and the live Render demo.",
     "art": "menu",
-    "selectionReason": "Retained in the complete catalog and full-stack resume for Laravel/React team experience. Afterword provides a stronger independently deployed hybrid demonstration for the featured shortlist.",
+    "selectionReason": "Shown in the complete catalog and full-stack resume for collaborative Laravel/React work. The four-project homepage remains reserved for complementary, independently verified showcases.",
     "featured": false,
     "order": 8
   },
@@ -383,7 +383,12 @@
     "label": "Full-stack SaaS prototype",
     "subtitle": "A form studio with room to ask better questions.",
     "description": "A React and TypeScript form builder with conditional questions, immutable published versions, public response collection, and revision-aware CSV exports.",
-    "stack": ["React", "TypeScript", "Cloudflare Workers", "D1 / SQLite"],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Cloudflare Workers",
+      "D1 / SQLite"
+    ],
     "repo": "https://github.com/Basliel-Amsalu/fieldframe",
     "demo": "https://fieldframe.issue-atlas.workers.dev/",
     "scope": "Built and deployed the branded React studio, Worker API, D1 schema, public forms, and private response review. This is a seven-day browser-bound demo workspace without accounts, recovery, or billing; forms close when their workspace expires.",
@@ -406,7 +411,12 @@
     "label": "AI engineering / data monitoring",
     "subtitle": "See what shifted between two data snapshots.",
     "description": "A browser-only data drift workbench that compares numeric and categorical CSV features, visualizes distribution changes, and exports an inspectable aggregate report.",
-    "stack": ["React", "TypeScript", "KS / PSI", "TV / JSD"],
+    "stack": [
+      "React",
+      "TypeScript",
+      "KS / PSI",
+      "TV / JSD"
+    ],
     "repo": "https://github.com/Basliel-Amsalu/driftline",
     "demo": "https://basliel-amsalu.github.io/driftline/",
     "scope": "Built the CSV parser, descriptive drift calculations, responsive comparison interface and static deployment. The sample data is synthetic; imported files remain in the browser. No model is trained and the guide thresholds are not statistical significance tests.",
