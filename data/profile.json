@@ -116,8 +116,8 @@
     {
       "id": "qurve",
       "name": "Qurve",
-      "stack": "Laravel / React / TypeScript / Vision AI",
-      "description": "Contributed to a restaurant platform combining AI-assisted menu digitization, QR ordering, and real-time kitchen workflows.",
+      "stack": "Laravel / React / TypeScript / PostgreSQL",
+      "description": "Extended a collaborative restaurant platform with owner onboarding, tenant-scoped QR ordering, and a tracked staff queue; deployed a free demo with cash settlement.",
       "url": "https://github.com/LatentLabs1943/Qurve"
     },
     {

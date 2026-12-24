@@ -60,7 +60,7 @@ function setFilter(filter){currentFilter=filter;document.querySelectorAll('[data
 function setProfile(profile,updateUrl=true){
   if(!views[profile])profile='combined';currentProfile=profile;const view=views[profile];
   $('#hero-intro').textContent=view.intro;document.querySelectorAll('[data-profile]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.profile===profile)));
-  ['#hero-resume','#experience-resume','#contact-resume'].forEach(id=>$(id).href=`resumes/Basliel-Amsalu-${view.resume}.pdf?v=${view.resume === 'AI-Engineer' ? 15 : view.resume === 'Full-Stack' ? 17 : 14}`);
+  ['#hero-resume','#experience-resume','#contact-resume'].forEach(id=>$(id).href=`resumes/Basliel-Amsalu-${view.resume}.pdf?v=${view.resume === 'AI-Engineer' ? 15 : view.resume === 'Full-Stack' ? 18 : 14}`);
   setFilter(view.filter);
   if(updateUrl){const url=new URL(location.href);if(profile==='combined')url.searchParams.delete('profile');else url.searchParams.set('profile',profile);history.replaceState(null,'',url);}
 }
@@ -70,7 +70,7 @@ $('#project-search').addEventListener('input',renderProjects);
 $('#year').textContent=new Date().getFullYear();
 async function load(){
   try{
-    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=17'),fetch('data/projects.json?v=34')]);
+    const [profileResponse,projectResponse]=await Promise.all([fetch('data/profile.json?v=18'),fetch('data/projects.json?v=34')]);
     if(!profileResponse.ok||!projectResponse.ok)throw Error('Content unavailable');
     const profile=await profileResponse.json();projects=await projectResponse.json();
     if(catalogMode){renderProjects();return;}
