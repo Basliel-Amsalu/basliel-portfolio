@@ -116,8 +116,8 @@
     {
       "id": "qurve",
       "name": "Qurve",
-      "stack": "Laravel / React / TypeScript / PostgreSQL",
-      "description": "Extended a collaborative restaurant platform with owner onboarding, tenant-scoped QR ordering, and a tracked staff queue; deployed a free demo with cash settlement.",
+      "stack": "Laravel / React / TypeScript / PostgreSQL / Reverb",
+      "description": "Extended a collaborative restaurant platform with owner onboarding, versioned menu review, tenant-scoped QR ordering, and private live kitchen updates; deployed and verified the free demo.",
       "url": "https://github.com/LatentLabs1943/Qurve"
     },
     {
