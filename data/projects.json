@@ -4,23 +4,24 @@
     "title": "Qurve",
     "category": "fullstack",
     "label": "Full-stack development",
-    "subtitle": "A restaurant workflow from owner setup to table orders.",
-    "description": "A deployed Laravel and React restaurant ordering prototype with owner onboarding, table QR menus, a staff queue, and tracked guest orders.",
+    "subtitle": "Reviewed menus, table QR orders, and a connected kitchen.",
+    "description": "A deployed Laravel and React restaurant workflow with versioned menu publishing, table QR orders, private live kitchen updates, and guest delivery tracking.",
     "stack": [
       "Laravel",
       "React",
       "TypeScript",
-      "PostgreSQL"
+      "PostgreSQL",
+      "Reverb"
     ],
     "repo": "https://github.com/LatentLabs1943/Qurve",
     "demo": "https://latentlabs-qurve-api.onrender.com/",
-    "scope": "Extended a collaborative restaurant platform with tenant boundaries, safer ordering and authentication, a public landing page, and owner onboarding. See the merged pull requests in the team repository.",
+    "scope": "Extended a collaborative restaurant platform with tenant boundaries, owner onboarding, safe menu publishing, and private Reverb order delivery. See the merged pull requests in the team repository.",
     "details": [
-      "Owners can register, set up a restaurant, manage menu items and tables, and generate table QR links.",
-      "Guests place table-scoped orders; staff track preparation and delivery while guest and staff views poll for updates.",
-      "The free demo supports staff-confirmed cash settlement. Online checkout, hosted WebSockets, and AI menu extraction are not enabled."
+      "Owners review photo-to-menu drafts or edit manually. Version checks prevent stale publishing, and archived items preserve order history. Live photo extraction needs a server-only Gemini key.",
+      "Guests place table-scoped QR orders; staff receive private Reverb events and track preparation while guests follow delivery, with polling as a fallback.",
+      "The hosted order journey and cash settlement were verified. Online checkout is not enabled in this free demo."
     ],
-    "evidence": "Merged Qurve pull requests #1–#5, passing CI, and the live Render demo.",
+    "evidence": "Merged Qurve pull requests #1–#11, green CI on main, a live private-channel order journey, and a local browser check of menu publishing.",
     "art": "menu",
     "selectionReason": "Shown in the complete catalog and full-stack resume for collaborative Laravel/React work. The four-project homepage remains reserved for complementary, independently verified showcases.",
     "featured": false,
